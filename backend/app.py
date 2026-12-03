@@ -5,7 +5,7 @@ from threading import Lock
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-from .records import validate, compare
+from .records import validate, compare, overview
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -50,6 +50,10 @@ def sync_history():
         raise HTTPException(503, "GitHub 인증 또는 연결을 확인하세요. 이전 기록은 유지됩니다.") from exc
     finally:
         SYNC_LOCK.release()
+
+@app.get("/api/overview")
+def current_overview():
+    return overview(history(), list(records().values()))
 
 @app.get("/api/runs")
 def runs():

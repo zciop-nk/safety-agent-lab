@@ -23,7 +23,7 @@ http://127.0.0.1:5173 에서 확인. 외부 공개 금지. 테스트: 루트에�
 
 ## 개발 현황과 병합 이력
 `python scripts/sync_history.py`는 GitHub CLI 인증 또는 서버 환경 변수 GITHUB_TOKEN으로 **이 저장소만** 읽어 실제 main 병합 PR을 data/history.json으로 저장합니다. 토큰은 프런트엔드로 전달하지 않습니다. GitHub Actions의 main push 실행도 동일한 스냅샷을 산출물로 보관합니다. 로컬 화면의 [GitHub 병합 기록 가져오기] 버튼도 같은 스크립트를 호출합니다. 인증되지 않으면 기존 기록을 유지합니다. 자동 CI 산출물은 로컬로 자동 배포되지 않습니다.
-`data/runs/*.json`에는 실제 평가 결과만 기록합니다. 현재 평가 실행은 없습니다.
+`data/runs/*.json`에는 실제 평가 결과만 기록합니다. 현재 평가 실행은 없습니다. 개발 현황은 직전/최신 병합 고정, 실행 비교는 A/B 선택. [평가 기준 제안](docs/EVALUATION_POLICY.md).
 
 [수업 대응표](docs/COURSE_MAP.md) · [기술/출처](docs/REFERENCES.md) · [설계](docs/ARCHITECTURE.md) · [진행 현황](docs/PROGRESS.md)
 
