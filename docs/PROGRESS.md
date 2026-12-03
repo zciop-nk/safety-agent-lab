@@ -47,3 +47,8 @@ PR #7 merged b9e0a01: 사용자 로컬 48bb240 LOCAL_VERIFY PASS, DEV 27/30→28
 PR #8 merged 9d70a00: 사용자 로컬 8d359b5 LOCAL_VERIFY PASS, DEV 28/30→29/30(E18), 답변 가능·근거 22/23, Hit@3·5 23/23, MRR .9493, 회귀·오답 0, 공급자 호출 0. 신규 후보: 래스터 단일 계열 막대의 실제 픽셀 및 OCR 축/라벨을 두 해상도에서 교차 확인. E15 30/30 목표, 미측정. 240문항 확장 평가 계획 docs/RAG_ROADMAP_V2.md, 생성 전.
 
 PR #10 merged 05e7373: 사용자 로컬 bc1df11 LOCAL_VERIFY PASS, DEV 29/30→30/30(E15), 답변 가능·근거 23/23, 보류 7/7, 오답·회귀·공급자 호출 0. Element Hit@1 18/23 유지. 신규 DEV 120문항/31문서 사양 및 격리 파일 생성기 작성, 실행 및 원문/정답 검수 전. HOLDOUT 미생성. 기존 DB 변경 없음.
+
+### PR #11 — 실제 생성 및 1차 사양 검수
+- 사용자 로컬 f6b9d20 LOCAL_VERIFY PASS, 31 PDF / 120문항 생성 완료. manifest SHA 4c0b42fb89f9780f135c2a8e0915f7b5589d88d89ddefee28f9cbd1393f6e327, 평가 SHA a621f2c0c0031809410d87d92269dfdc36736dbe411f8784b2970bb3b6c6c386. DB 변경·공급자 호출 0. 독립 검수 false.
+- XD111은 분야 전체 검색에서 M06에 보안경 실제 수량이 존재하여 보류 라벨 오류. 요구 수량 질문으로 변경. 다른 질문 범위/계산 정의 명시 및 질문 언어 태그 재산정. 원본 PDF·질문·정답 파일 불변, review-v1 별도 생성. 원본 텍스트/벡터/이미지 위치 검증과 래스터 시각 검수 대기 분리.
+- 신규 기준선은 기존 PDF 추출·청킹·hash-v1·Reader/OCR/차트 스택을 in-memory 코사인 검색에서 평가. PostgreSQL과 동일 지연/순위 보장 아님. 기존 DB 격리, 정답은 예측 후 로딩. DEV 잠정 성능이며 실제 측정 전.
