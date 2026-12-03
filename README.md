@@ -27,7 +27,7 @@ http://127.0.0.1:5173 에서 확인. 외부 공개 금지. 테스트: 루트에�
 
 [수업 대응표](docs/COURSE_MAP.md) · [기술/출처](docs/REFERENCES.md) · [설계](docs/ARCHITECTURE.md) · [진행 현황](docs/PROGRESS.md)
 
-교수님 원본은 별도 로컬 checkout에서만 사용. 승인되지 않은 실제 문서 및 유료 모델 호출, 타 팀 코드 복제는 하지 않습니다.
+교수님 R1 원본은 출처 및 해시를 보존한 `engine/chapter15/`와 별도 로컬 실행 복사본으로 관리. 승인되지 않은 실제 문서 및 유료 모델 호출, 타 팀 코드 복제는 하지 않습니다.
 
 ## 개인 관리자 화면
 사용자 화면은 /, 관리 화면은 /admin 에 분리. 관리자 API는 SAFETY_ADMIN_TOKEN (32자 이상)을 서버 환경에 설정하기 전에는 503, 인증 불일치 시 401을 반환합니다. 키는 Git에 저장하지 않습니다. 브라우저 메모리에서만 사용하며 새로고침 시 재로그인합니다. 로컬 전용이며 공개 배포용 인증은 아닙니다.
@@ -44,3 +44,13 @@ GitHub Actions 자동 실행은 중지. 추가 지출을 승인하지 않습니�
 
 ## Chapter 15 실습 자료 준비
 교안 R1 선별 원본은 `engine/chapter15/`에 포함합니다. `& .\scripts\prepare_chapter15.ps1`로 `.course/`에 독립 실행 복사본을 준비합니다. [파일 구성 및 진행 순서](course/README.md). 원저자와 커밋 명시, 실제 문서·키·DB 제외.
+
+## IMPROVE 01 — 다국어 Reader DEV 실험
+원본 Reader와 평가셋은 수정하지 않습니다. `improvements/reader_v1.py`는 차트 제목의 제한된 한영 용어 매핑으로 원본 Reader를 재시도합니다. 다른 콘텐츠 유형과 OCR 검증 정책은 유지합니다. 실제 서비스의 범용 번역 기능은 아닙니다.
+
+Windows 저장소 루트에서 유형 실습 DB(55433)가 실행 중이고 STEP 09 기준 결과를 `data/results/pdf-types-compare-r1-reference.json`으로 **실습 폴더 내에** 보존한 상태에서:
+```powershell
+& .\scripts\verify.ps1
+& .\.course\chapter15-types\practice\safety-agent-lab\.venv\Scripts\python.exe .\scripts\evaluate_reader_v1.py
+```
+두 Reader는 동일한 검색 결과를 사용합니다. 원본 파일 해시, OFFLINE/hash-v1, 처리 버전, 기준선 문항 결과 일치, 개선 및 회귀 여부를 확인합니다. 결과는 로컬 실습 폴더의 `data/results/reader-v1-*.json`에 별도로 기록합니다. 재생 검색 시간은 비교 지표에서 제외합니다. 유료 API 없음. 독립 Holdout 및 서비스 연결은 후속 작업입니다.
