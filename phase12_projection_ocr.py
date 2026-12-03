@@ -13,6 +13,7 @@ import pymupdf
 import ocr
 from raster_layout_fallback import png
 from structured_fallback import COUNT_TITLE
+from phase12_scan_source import source_views
 from phase12_reasoning import FIELD, simple_value
 
 def normalized(text):
@@ -95,7 +96,7 @@ def read_projection(image,recognize=ocr.recognize_crop):
         runs=[]
         # Normalize glyph height, then use three fixed presentations.
         for name,height,stretch,mode in (("native_shape",56,1.0,"gray"),
-                ("wide",64,1.3,"contrast"),("sharp",80,1.0,"sharp")):
+                ("wide",64,1.3,"contrast"),("sharp",80,1.0,"sharp"),("compact",40,1.0,"contrast")):
             scale=height/crop.height
             w=max(8,round(crop.width*scale*stretch))
             if w*height>1_000_000:
@@ -151,20 +152,13 @@ class ProjectionOCR:
             if not 1<=page_no<=len(pdf):
                 raise RuntimeError("Invalid source page")
             page=pdf[page_no-1]
-            images=page.get_image_info(xrefs=True)
-            if len(images)!=1 or images[0]["xref"]<=0 or COUNT_TITLE.search(page.get_text()):
+            views,reason,details=source_views(pdf,page)
+            result["source_diagnostics"]=details
+            if views is None:
+                result["status"]=reason
                 self.cache[k]=result
                 return result
-            info=images[0];rect=pymupdf.Rect(info["bbox"])
-            if rect.is_empty or not page.rect.contains(rect) or info["width"]*info["height"]>16_000_000:
-                self.cache[k]=result
-                return result
-            with Image.open(io.BytesIO(pdf.extract_image(info["xref"])["image"])) as source:
-                native=source.convert("RGB")
-            # Correct the PDF presentation back to the embedded image aspect.
-            # The two views are still the same source, not independent evidence.
-            with Image.open(io.BytesIO(page.get_pixmap(clip=rect,dpi=240).tobytes("png"))) as source:
-                rendered=source.convert("RGB").resize(native.size,Image.Resampling.LANCZOS)
+            native,rendered,rect=views
             captions=[]
             for block in page.get_text("dict")["blocks"]:
                 for line in block.get("lines",[]):
