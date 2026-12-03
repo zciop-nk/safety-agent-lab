@@ -340,3 +340,42 @@ def recognition_retry_views(png_bytes, source):
         runs.append(dict(result, view=name, crop_pixels=list(rect), scale=scale,
                          mode=mode, recognition_only=True))
     return runs
+
+
+# --- SAFETY LAB EXTENDED ROW RECOGNITION ---
+def extended_recognition_views(png_bytes, source):
+    """Additional bounded views for a fragmented mixed-script row.
+    
+    Preserve the original OCR string and the original recognizer. No spelling
+    dictionary, expected-answer access, character replacement or confidence
+    relaxation. Called only after the previous reader stack abstains.
+    """
+    import re
+    from PIL import Image, ImageOps, ImageFilter
+    if not re.search(r"[가-힣]", source) or not re.search(r"\([A-Za-z\s]+\)", source):
+        return []
+    rect = locate_line(png_bytes, source)
+    if rect is None:
+        return []
+    with Image.open(io.BytesIO(png_bytes)) as original:
+        crop = original.convert("L").crop(rect)
+    if crop.width * crop.height > 1_000_000:
+        return []
+    runs = []
+    for name, sx, sy, mode, margin in (
+        ("rec-wide", 1.4, 1.0, "contrast", 8),
+        ("rec-tall", 1.0, 1.4, "contrast", 8),
+        ("rec-padded", 1.0, 1.0, "gray", 12),
+        ("rec-sharp-wide", 1.5, 1.0, "sharp", 8),
+    ):
+        image = crop.resize((max(1, round(crop.width*sx)), max(1, round(crop.height*sy))), Image.Resampling.LANCZOS)
+        if mode != "gray":
+            image = ImageOps.autocontrast(image)
+        if mode == "sharp":
+            image = image.filter(ImageFilter.UnsharpMask(radius=1, percent=120, threshold=3))
+        image = ImageOps.expand(image, border=margin, fill=255)
+        buf = io.BytesIO()
+        image.save(buf, "PNG")
+        runs.append(dict(recognize_crop(buf.getvalue()), view=name, crop_pixels=list(rect),
+                         scale_x=sx, scale_y=sy, mode=mode, margin=margin, recognition_only=True))
+    return runs

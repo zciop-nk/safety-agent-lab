@@ -53,3 +53,6 @@ PR #5 PASS 기록을 기준으로 `./.venv/Scripts/python.exe scripts/evaluate_o
 
 ## Recognition-only OCR 후보 평가
 PR #6 PASS 기록을 기준으로 `./.venv/Scripts/python.exe scripts/evaluate_ocr_v4.py` 실행. 혼합 언어 행의 OCR 검출 박스를 사용하되 검출 재실행 없이 문자 인식만 적용, 이전 모델과 합의/검증 규칙 유지. 순차 실험 전용이며 서비스 연결하지 않음. 기존 모델 캐시 사용, 추가 모델 설치 없음. data/results/ocr-v4-*.json에 관측 및 결과 저장.
+
+## 한국어 질문 정규화 후보 평가
+PR #7 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_query_v5.py`. 원 검색 결과가 없을 때만 기존 Reader 조사 제거 규칙으로 1회 재검색. 원 질문으로 답변 검증, 기존 OCR 스택 동일, DB 재적재 없음. data/results/query-v5-*.json에 비교 및 재검색 기록 저장. 순차 DEV 평가 전용.
