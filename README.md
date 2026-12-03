@@ -104,3 +104,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## Phase 1·2 최종 DEV 보완
 `& .\scripts\run_phase12_final.ps1` — 98/120 고정 기준. 전체 페이지 스캔의 이미지 참조/경계/픽셀 크기 진단, 단일 이미지 또는 전체 스캔 렌더링, OCR 재검증, 제한된 질문 종결어·오타 후보를 자동 게이트로 평가. 추가 다운로드 없음. 개선이 없어도 기존 98/120을 유지한다. 같은 PDF의 두 렌더링은 독립 확인 아님. 기존 답변 재생이며 fresh end-to-end 및 HOLDOUT 검증 별도.
+
+## Phase 3 — 재생 없는 평가 및 새 문서 챌린지
+`& .\scripts\run_phase3.ps1` — 원본 30문항(임시 복사/인메모리), 확장 DEV 120문항, 신규 author challenge 120문항. 기존 E5 모델 재사용, 저장 답변 없이 PDF 추출부터 새 실행. 새 문서는 별도 ID·SHA·레이아웃 및 출처 가족, 자체 작성이므로 독립 HOLDOUT 아님. 기존 106/120과 문항별 회귀, 원본 30/30을 비교하고 챌린지 결과는 별도 보고. 배치 처리 시간과 답변 처리 구간 p50/p95, 모델 및 데이터 해시, 그룹 점수, 실패를 저장. DB/API 호출 없음. `-ExternalPack <folder>` 옵션은 외부 평가자가 준비한 manifest.json/pdfs/, questions.json, evaluation.json, review.json(세 파일 SHA256 포함) 및 120문항을 기존 회귀 통과 후 평가. 출처 해시/ID 중복은 거부하나 의미상 독립성·검수자 진위는 별도 확인 필요. 페이지 단위 채점, 요소 좌표·OCR CER/WER·실시간 서비스 지연은 아직 미측정.
