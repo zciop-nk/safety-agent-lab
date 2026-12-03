@@ -268,3 +268,75 @@ def reconstruct_date_view(source, run):
                "reconstruction": {"method": "same_row_iso_date_fragments",
                                   "fragments": ordered, "crop_pixels": run["crop_pixels"]}}
     return dict(run, raw_lines=lines, lines=[derived])
+
+
+# --- SAFETY LAB RECOGNITION ONLY ---
+def recognize_crop(png_bytes):
+    """Read a prelocated row without rerunning text detection.
+
+    RapidOCR 3.x per-call switches persist on the instance. Restore them even
+    on errors. This experiment is sequential only, not a concurrent service.
+    Reuse the already loaded Korean recognition model; no new language model.
+    """
+    if engine_name() == "none":
+        return {"status": "UNAVAILABLE", "lines": []}
+    _, unclip = preprocess_settings()
+    try:
+        engine = _engine(unclip)
+        original_flags = (engine.use_det, engine.use_cls, engine.use_rec)
+        try:
+            result = engine(png_bytes, use_det=False, use_cls=False, use_rec=True)
+        finally:
+            engine.use_det, engine.use_cls, engine.use_rec = original_flags
+        texts = list(result.txts or ())
+        scores = list(result.scores or ())
+        if len(texts) != 1 or len(scores) != 1:
+            return {"status": "NO_TEXT", "lines": []}
+        text = texts[0].strip()
+        score = float(scores[0])
+        if not text or not 0 <= score <= 1:
+            return {"status": "NO_TEXT", "lines": []}
+        low = score < min_confidence()
+        return {"status": "LOW_CONFIDENCE" if low else "OK",
+                "lines": [{"text": text, "confidence": round(score, 4),
+                           "low_confidence": low}]}
+    except Exception as exc:
+        return {"status": "ERROR", "error": type(exc).__name__, "lines": []}
+
+
+def recognition_retry_views(png_bytes, source):
+    """Bounded recognition-only retry for an already identified mixed-script row."""
+    import re
+    from PIL import Image, ImageOps, ImageFilter
+
+    # Limit this experiment to mixed-script labels with a parenthesized Latin
+    # fragment. The prior date/code path remains unchanged.
+    if not re.search(r"[가-힣]", source) or not re.search(r"\([A-Za-z\s]+\)", source):
+        return []
+    rect = locate_line(png_bytes, source)
+    if rect is None:
+        return []
+    with Image.open(io.BytesIO(png_bytes)) as original:
+        crop = original.convert("L").crop(rect)
+    if crop.width * crop.height > 1_000_000:
+        return []
+    runs = []
+    for name, scale, mode, margin in (
+        ("rec-native", 1.0, "gray", 3),
+        ("rec-contrast", 1.25, "contrast", 5),
+        ("rec-sharp", 1.5, "sharp", 5),
+        ("rec-small", 0.75, "gray", 2),
+    ):
+        size = (max(1, round(crop.width*scale)), max(1, round(crop.height*scale)))
+        image = crop.resize(size, Image.Resampling.LANCZOS)
+        if mode != "gray":
+            image = ImageOps.autocontrast(image)
+        if mode == "sharp":
+            image = image.filter(ImageFilter.UnsharpMask(radius=1, percent=120, threshold=3))
+        image = ImageOps.expand(image, border=margin, fill=255)
+        buf = io.BytesIO()
+        image.save(buf, "PNG")
+        result = recognize_crop(buf.getvalue())
+        runs.append(dict(result, view=name, crop_pixels=list(rect), scale=scale,
+                         mode=mode, recognition_only=True))
+    return runs

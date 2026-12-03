@@ -27,3 +27,9 @@ PR #5 merged f58311a: 사용자 로컬 HEAD 5fd6a76 LOCAL_VERIFY PASS, DEV 25/30
 ### PR #6 — Line OCR 1차 결과 및 구조 복원
 - 사용자 로컬 a024f4f LOCAL_VERIFY PASS, DEV 26/30→26/30, 회귀 0, 오답 0, gate FAIL. 실제 기록 ocr-v3-20261203T083041048803Z.json.
 - E24의 native/sharp/small 3개 뷰에서 날짜 조각 2026-, 12-, 10 관측. double은 하이픈 중복이므로 제외. 단일 행에서 x좌표 순서대로 날짜 3개 조각만 조립하며 원래 비공백 문자 일치, 날짜 유효성, 각 조각 신뢰도, 2개 이상 합의 및 Reader 재검증. 원문/재구성 기록 구분. E17은 완전한 괄호 포함 라벨 관측 부족으로 보류. 27/30은 재평가 전 가설. 신규 모델/외부 호출 없음.
+
+PR #6 merged 22a9064: 사용자 로컬 d04880a LOCAL_VERIFY PASS, DEV 26/30→27/30(E24), 회귀·오답 0, 답변 가능·근거 20/23, provider calls 0. PR #7 후보: 혼합 언어 행에서 검출 단계를 다시 실행하지 않고 기존 인식 모델만 사용. RapidOCR 공식 recognition-only API 확인: https://rapidai.github.io/RapidOCRDocs/main/en/install_usage/rapidocr/usage/ . 신규 모델 다운로드 전 현재 모델 재사용 실험. 28/30 목표, 아직 미측정.
+
+### PR #7 — 1차 실패 및 관측 합의 수정
+- 사용자 로컬 604d3ad LOCAL_VERIFY PASS, DEV 27/30→27/30, 회귀·오답 0, gate FAIL. E17 native/contrast에서 정확한 전체 라벨 관측, small은 괄호 앞 공백 없음, sharp는 괄호 내부 공백 때문에 제외. recognition-only 혼합 라벨의 괄호 앞 구분 공백만 합의 키에 반영하고 실제 관측된 문자열로 답변. 신규 테스트 4개. 28/30은 재평가 전 목표.
+- 별도 진단 E18: 원 질문 검색 0건, 조사 제거 후 이미지 근거 2위, OCR 영문 분절로 보류. 검색 개선은 후속 PR로 분리. 유료 호출 및 DB 재적재 없음.
