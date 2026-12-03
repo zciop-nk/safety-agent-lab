@@ -1,0 +1,61 @@
+{
+  "revision": "review-v1",
+  "changes": {
+    "XD009": {
+      "question": "교육 기록을 며칠간 남겨 두나요?",
+      "reason": "교육 자료와 교육 기록을 구분"
+    },
+    "XD071": {
+      "question": "모의 스캔 점검표의 문서번호는?",
+      "reason": "문서 범위 명시"
+    },
+    "XD072": {
+      "question": "모의 스캔 점검표의 구역은?",
+      "reason": "문서 범위 명시"
+    },
+    "XD073": {
+      "question": "모의 스캔 점검표 완료 수량은?",
+      "reason": "여러 완료 항목 구분"
+    },
+    "XD074": {
+      "question": "모의 스캔 점검표 미완료 수량은?",
+      "reason": "문서 범위 명시"
+    },
+    "XD081": {
+      "question": "Who is the owner in the Mock scan report?",
+      "reason": "다른 담당자와 구분"
+    },
+    "XD084": {
+      "question": "모의 회전 스캔의 구역은?",
+      "reason": "문서 범위 명시"
+    },
+    "XD085": {
+      "question": "모의 회전 스캔 점검 완료 수량은?",
+      "reason": "문서 범위 명시"
+    },
+    "XD088": {
+      "question": "모의 저해상도 사고 기록의 사고 건수는?",
+      "reason": "다른 사고 집계와 구분"
+    },
+    "XD089": {
+      "question": "모의 저해상도 사고 기록의 Near miss 건수는?",
+      "reason": "다른 아차사고 집계와 구분"
+    },
+    "XD091": {
+      "question": "모의 장비 수량 비교에서 대여 수량과 창고 재고의 합은?",
+      "reason": "대여와 재고의 중복 여부를 추론하지 않고 명시적으로 합산"
+    },
+    "XD094": {
+      "question": "모의 교육 계획의 예정 인원에서 완료 인원을 뺀 수는?",
+      "reason": "미완료 정의를 명시"
+    },
+    "XD096": {
+      "question": "모의 교육 계획의 완료 인원은?",
+      "reason": "다른 교육 현황의 완료 수량과 구분"
+    },
+    "XD111": {
+      "question": "What is the Required quantity of Goggles?",
+      "reason": "실제 수량 37은 M06에 존재하므로 없는 필드인 요구 수량 질문으로 교체"
+    }
+  }
+}

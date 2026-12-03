@@ -59,3 +59,9 @@ PR #7 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_query_v5.p
 
 ## 래스터 차트 후보 및 확장 계획
 PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.py`. 원래 검색 결과 유지, 두 해상도에서 단일 계열 막대 차트 축 숫자·라벨·기하값 합의 시만 파생 근거 반환. 결과 data/results/chart-v6-*.json. DEV 30/30 목표, 미측정. [240문항 확장 계획](docs/RAG_ROADMAP_V2.md). 기존 DB 재적재 및 신규 모델 없음.
+
+## 확장 DEV v1 (기존 DB 변경 없음)
+`./.venv/Scripts/python.exe scripts/generate_expanded_dev.py --validate-only` 사양 확인. `./.venv/Scripts/python.exe scripts/generate_expanded_dev.py` 실행 시 data/expanded-dev-v1에 31개 신규 합성 PDF 및 질문/채점/manifest 생성. 기존 폴더 덮어쓰기 금지. 생성 및 원문·정답 검수 후 신규 격리 검색 평가를 개발한다. 현재 HOLDOUT 120 미생성, 성능 미측정.
+
+## 확장 DEV 사양 검수와 기준선
+기존 생성 결과 보존. `./.venv/Scripts/python.exe scripts/review_expanded_dev.py`로 별도 review-v1 생성 후 `./.venv/Scripts/python.exe scripts/evaluate_expanded_dev.py`. 기존 DB를 사용하지 않는 in-memory hash-v1 평가이며 실제 PostgreSQL 성능과 구분. 원문 이미지 시각 검수 대기, 엄격 문자열·페이지 단위 근거 채점, 신규 DEV 잠정 결과만 기록. 독립 HOLDOUT 미생성.
