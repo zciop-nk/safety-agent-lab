@@ -1,7 +1,30 @@
 # Safety Agent Lab
 
-Chapter 15 기반 산업안전 RAG 개인 실습 프로젝트. 교육용 합성 데이터 전용이며 실제 산업안전 판단이나 작업 허가에 사용하지 않습니다.
+Chapter 15 기반 개인 산업안전 RAG 개발 실습. **교육용 합성 문서 전용**이며 실제 작업 허가, 산업안전 판단 또는 현장 지침으로 사용하지 않습니다.
 
-교수님 원본: https://github.com/GilbertMoon/ai-agent-practice/tree/main/practice/safety-agent-lab
+## 두 작업 공간
+- **Safety Agent**: 문서 근거 질의 및 인용 확인 (RAG 연결 전에는 질의 비활성).
+- **Engineering Lab**: 우리 저장소 main 병합 이력, 실제 평가 실행 A/B, 문항별 전이·근거 추적.
 
-초기 저장소입니다. 기능 개발은 별도 브랜치와 PR에서 진행합니다.
+## Windows 실행 (STEP 01)
+Python 3.12와 Node.js 22 권장. 저장소 루트에서 PowerShell 두 개를 사용합니다.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8002
+```
+다른 터미널:
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+http://127.0.0.1:5173 에서 확인. 외부 공개 금지. 테스트: 루트에서 ` .\.venv\Scripts\python.exe -m unittest discover -s tests -v `.
+
+## 개발 현황과 병합 이력
+`python scripts/sync_history.py`는 GitHub CLI 인증 또는 서버 환경 변수 GITHUB_TOKEN으로 **이 저장소만** 읽어 실제 main 병합 PR을 data/history.json으로 저장합니다. 토큰은 프런트엔드로 전달하지 않습니다. GitHub Actions의 main push 실행도 동일한 스냅샷을 산출물로 보관합니다. 로컬 화면의 [GitHub 병합 기록 가져오기] 버튼도 같은 스크립트를 호출합니다. 인증되지 않으면 기존 기록을 유지합니다. 자동 CI 산출물은 로컬로 자동 배포되지 않습니다.
+`data/runs/*.json`에는 실제 평가 결과만 기록합니다. 현재 평가 실행은 없습니다.
+
+[수업 대응표](docs/COURSE_MAP.md) · [기술/출처](docs/REFERENCES.md) · [설계](docs/ARCHITECTURE.md) · [진행 현황](docs/PROGRESS.md)
+
+교수님 원본은 별도 로컬 checkout에서만 사용. 승인되지 않은 실제 문서 및 유료 모델 호출, 타 팀 코드 복제는 하지 않습니다.
