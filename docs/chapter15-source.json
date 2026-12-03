@@ -3,13 +3,8 @@
   "revision": "d89ea7c2545bdb5463927360ff0cb442541b2501",
   "path": "practice/safety-agent-lab",
   "profiles": {
-    "Basic": {
-      "folder": "chapter15-student",
-      "db_port": 55432
-    },
-    "Types": {
-      "folder": "chapter15-types",
-      "db_port": 55433
+    "Unified": {
+      "db_port": 55434
     }
   },
   "required_files": [
@@ -43,8 +38,8 @@
   ],
   "default_mode": "OFFLINE",
   "paid_calls": false,
-  "source_policy": "Instructor class material included at student's request; attribution retained; no secrets, real documents or runtime state.",
-  "source_dir": "engine/chapter15",
+  "source_policy": "R1 provenance; original blobs preserved in prior commit 02cf8b6; root source is the active project. .gitignore is merged and reader.py appends the isolated candidate.",
+  "source_dir": ".",
   "source_files": [
     {
       "path": ".env.example",
@@ -202,5 +197,6 @@
       "path": "tests/test_service.py",
       "source_blob_sha": "1e2a5331b831415e61548a8aefc8048a68385c36"
     }
-  ]
+  ],
+  "original_tree_commit": "02cf8b6e56c10784fa7bdef526d1402f9c4e15cf"
 }

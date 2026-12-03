@@ -1,0 +1,54 @@
+{
+  "experiment": "IMPROVE-01",
+  "baseline": {
+    "answer_accuracy": 0.8,
+    "answerable_accuracy": 0.7391,
+    "evidence_accuracy": 0.7391,
+    "hit_at_1": 0.8696,
+    "hit_at_3": 0.9565,
+    "hit_at_5": 0.9565,
+    "mrr": 0.9058,
+    "element_hit_at_1": 0.7826,
+    "abstention_accuracy": 1.0,
+    "false_answer_rate": 0.0,
+    "ocr_withheld_questions": 3,
+    "answerable_abstained": 6,
+    "mean_search_ms": 138.7,
+    "denominators": {
+      "all": 30,
+      "answerable": 23,
+      "unanswerable": 7
+    }
+  },
+  "candidate": {
+    "answer_accuracy": 0.8333,
+    "answerable_accuracy": 0.7826,
+    "evidence_accuracy": 0.7826,
+    "hit_at_1": 0.8696,
+    "hit_at_3": 0.9565,
+    "hit_at_5": 0.9565,
+    "mrr": 0.9058,
+    "element_hit_at_1": 0.7826,
+    "abstention_accuracy": 1.0,
+    "false_answer_rate": 0.0,
+    "ocr_withheld_questions": 3,
+    "answerable_abstained": 5,
+    "mean_search_ms": 171.9,
+    "denominators": {
+      "all": 30,
+      "answerable": 23,
+      "unanswerable": 7
+    }
+  },
+  "improved_questions": [
+    "E14"
+  ],
+  "regressions": [],
+  "remaining_failures": [
+    "E15",
+    "E17",
+    "E18",
+    "E22",
+    "E24"
+  ]
+}
