@@ -86,7 +86,7 @@ def main():
         line_key = (key, source)
         if line_key not in line_cache:
             line_cache[line_key] = ocr.line_retry_views(images[key], source)
-        return line_cache[line_key]
+        return [ocr.reconstruct_date_view(source, run) for run in line_cache[line_key]]
 
     recorded = []
     search = retrieval.search
@@ -138,7 +138,7 @@ def main():
               "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "reference": reference.name, "reference_sha256": digest(reference),
               "dataset_sha256": digest(DATASET), "profile": common.processing_version(),
-              "provider_calls": 0, "evaluation_scope": "DEV; same ranked hits; adaptive OCR plus line crop",
+              "provider_calls": 0, "evaluation_scope": "DEV; same ranked hits; adaptive OCR plus line crop and structured date reconstruction",
               "baseline": bm, "candidate": cm, "improved_questions": improved,
               "regressions": regressions, "remaining_failures": [q for q in after if not after[q]["correct"]],
               "retry_audit": audit, "line_observations": [{"document_id": key[0][0], "page": key[0][1], "source": key[1], "views": views} for key, views in line_cache.items()], "baseline_items": baseline, "candidate_items": candidate}

@@ -268,8 +268,10 @@ def consensus_line(source, value, reason, observations, threshold=0.85):
             continue
         # Compare the exact parsed value, not harmless whitespace around the field delimiter.
         # Keep every raw observation and never remove whitespace inside the answer value.
-        votes.setdefault(clean, []).append({"view": name, "confidence": line["confidence"],
-                                           "observed_line": line["text"]})
+        support_item = {"view": name, "confidence": line["confidence"], "observed_line": line["text"]}
+        if "reconstruction" in line:
+            support_item["reconstruction"] = line["reconstruction"]
+        votes.setdefault(clean, []).append(support_item)
     if len(votes) != 1:
         return None
     agreed_value, support = next(iter(votes.items()))

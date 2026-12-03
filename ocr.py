@@ -217,3 +217,54 @@ def line_retry_views(png_bytes, source):
         runs.append({"view": name, "status": result["status"], "lines": result["lines"],
                      "crop_pixels": list(rect), "scale": scale, "mode": mode})
     return runs
+
+
+def reconstruct_date_view(source, run):
+    """Assemble observed date boxes in a unique cropped row, not guessed characters.
+
+    Restricted to ISO dates split into year-, month-, day boxes. Preserve raw
+    observations and flag derived evidence. Never insert missing punctuation,
+    remove duplicate punctuation, or repair characters within any fragment.
+    """
+    import math
+    import re
+    from datetime import date
+
+    compact = lambda text: re.sub(r"\s+", "", text)
+    key, separator, value = source.partition(":")
+    if not separator or not key.strip() or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", compact(value)):
+        return run
+    lines = run.get("lines", [])
+    scale = run.get("scale", 0)
+    if run.get("status") not in ("OK", "LOW_CONFIDENCE") or not run.get("crop_pixels") or not 0.5 <= scale <= 2:
+        return run
+    if not 4 <= len(lines) <= 8:
+        return run
+    if any(line.get("low_confidence", True) or not 0.85 <= line.get("confidence", 0) <= 1
+           or not all(isinstance(line.get(k), (int, float)) and math.isfinite(line[k]) for k in ("x", "y"))
+           for line in lines):
+        return run
+    ordered = sorted(lines, key=lambda line: line["x"])
+    if len({line["x"] for line in ordered}) != len(ordered) or max(line["y"] for line in ordered)-min(line["y"] for line in ordered) > max(8, 12*scale):
+        return run
+    texts = [line["text"].strip() for line in ordered]
+    labels = texts[:-3]
+    if not labels[-1].endswith(":") or sum(text.count(":") for text in texts) != 1:
+        return run
+    if not all(re.fullmatch(pattern, token) for pattern, token in zip(
+            (r"[0-9]{4}-", r"[0-9]{2}-", r"[0-9]{2}"), texts[-3:])):
+        return run
+    observed_value = "".join(texts[-3:])
+    label = " ".join(labels)
+    combined = label + " " + observed_value
+    if compact(combined) != compact(source):
+        return run
+    try:
+        date.fromisoformat(observed_value)
+    except ValueError:
+        return run
+    derived = {"text": combined, "confidence": min(line["confidence"] for line in ordered),
+               "low_confidence": False, "x": ordered[0]["x"], "y": min(line["y"] for line in ordered),
+               "reconstruction": {"method": "same_row_iso_date_fragments",
+                                  "fragments": ordered, "crop_pixels": run["crop_pixels"]}}
+    return dict(run, raw_lines=lines, lines=[derived])

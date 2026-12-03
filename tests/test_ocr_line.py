@@ -69,3 +69,65 @@ class LineCropTests(unittest.TestCase):
             value, used, rank = candidate("What is the zone?", [hit])
         self.assertEqual((value, used["document_id"], used["page"], rank), ("Q-72", "test", 1, 1))
         self.assertEqual(hit["content"], "Zone: Q -72")
+
+
+class DateFragmentTests(unittest.TestCase):
+    def view(self, texts=None, name="line-native", scale=1.0):
+        texts = texts or ["Du e", "date:", "2026-", "12-", "10"]
+        lines = [{"text": text, "confidence": 0.94, "low_confidence": False,
+                  "x": 40 + i*100, "y": 45+i} for i, text in enumerate(texts)]
+        return {"view": name, "status": "OK", "lines": lines[::-1],
+                "crop_pixels": [10, 10, 650, 100], "scale": scale}
+    source = "Due dat e: 20 26-12-1 0"
+
+    def test_date_reassembled_in_spatial_order(self):
+        run = self.view()
+        result = ocr.reconstruct_date_view(self.source, run)
+        self.assertEqual(result["lines"][0]["text"], "Du e date: 2026-12-10")
+        self.assertEqual(result["raw_lines"], run["lines"])
+        self.assertEqual(result["lines"][0]["reconstruction"]["method"], "same_row_iso_date_fragments")
+
+    def test_duplicate_hyphens_rejected(self):
+        run = self.view(["Du e", "date:", "2026-", "-12-", "-10"])
+        self.assertIs(ocr.reconstruct_date_view(self.source, run), run)
+
+    def test_changed_digit_rejected(self):
+        run = self.view(["Du e", "date:", "2026-", "12-", "11"])
+        self.assertIs(ocr.reconstruct_date_view(self.source, run), run)
+
+    def test_cross_row_rejected(self):
+        run = self.view()
+        run["lines"][0]["y"] += 50
+        self.assertIs(ocr.reconstruct_date_view(self.source, run), run)
+
+    def test_low_confidence_rejected(self):
+        run = self.view()
+        run["lines"][0]["confidence"] = 0.7
+        self.assertIs(ocr.reconstruct_date_view(self.source, run), run)
+
+    def test_invalid_calendar_rejected(self):
+        run = self.view(["Du e", "date:", "2026-", "02-", "30"])
+        self.assertIs(ocr.reconstruct_date_view("Due date: 20 26-02-3 0", run), run)
+
+    def test_non_date_not_reconstructed(self):
+        run = self.view(["B:", "비상정지", "ST", "OP"])
+        self.assertIs(ocr.reconstruct_date_view("B: 비상정지 (ST OP)", run), run)
+
+    def test_two_views_and_reader_gate(self):
+        hit = {"document_id": "fixture", "page": 2, "content_type": "ocr_text",
+               "content": "Co rre c t i v e a c ti o n: r epl a ce c l a mp\\n" + self.source,
+               "metadata": {"low_confidence_lines": []}}
+        # Actual separate lines, not a literal backslash-n.
+        hit["content"] = hit["content"].replace("\\n", "\n")
+        runs = [ocr.reconstruct_date_view(self.source, self.view(name=name)) for name in ("line-native", "line-small")]
+        with patch.dict("os.environ", {"LAB_OCR_ANSWER_POLICY": "verify"}):
+            candidate = reader.build_ocr_answer(reader.answer, lambda *_: runs)
+            review = {}
+            value, used, rank = candidate("What is the corrective action due date?", [hit], review)
+        self.assertEqual((value, used["page"], rank), ("2026-12-10", 2, 1))
+        self.assertEqual(review["ocr_retry"]["support"][0]["reconstruction"]["method"], "same_row_iso_date_fragments")
+
+    def test_one_reconstructed_view_not_enough(self):
+        runs = [ocr.reconstruct_date_view(self.source, self.view())]
+        with patch.dict("os.environ", {"LAB_OCR_ANSWER_POLICY": "verify"}):
+            self.assertIsNone(reader.consensus_line(self.source, "20 26-12-1 0", "ocr_digit_split", runs))
