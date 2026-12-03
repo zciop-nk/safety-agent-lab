@@ -1,0 +1,48 @@
+{
+  "repository": "https://github.com/GilbertMoon/ai-agent-practice.git",
+  "revision": "d89ea7c2545bdb5463927360ff0cb442541b2501",
+  "path": "practice/safety-agent-lab",
+  "profiles": {
+    "Basic": {
+      "folder": "chapter15-student",
+      "db_port": 55432
+    },
+    "Types": {
+      "folder": "chapter15-types",
+      "db_port": 55433
+    }
+  },
+  "required_files": [
+    "README.md",
+    ".env.example",
+    "requirements-lock.txt",
+    "requirements-ocr.txt",
+    "schema.sql",
+    "common.py",
+    "extraction.py",
+    "ocr.py",
+    "chunking.py",
+    "pipeline.py",
+    "retrieval.py",
+    "reader.py",
+    "agent.py",
+    "app.py",
+    "evaluate.py",
+    "scripts/preflight.ps1",
+    "scripts/setup.ps1",
+    "scripts/bootstrap.py",
+    "scripts/generate_fixture.py",
+    "scripts/seed.py",
+    "scripts/generate_pdf_types.py",
+    "scripts/pdf_types_lab.py",
+    "scripts/large_pdf_lab.py",
+    "scripts/stop.ps1",
+    "scripts/smoke_test.py",
+    "evaluation/synthetic-v1.json",
+    "evaluation/extended-v1.json",
+    "evaluation/retrieval-v1.json"
+  ],
+  "default_mode": "OFFLINE",
+  "paid_calls": false,
+  "source_policy": "Local sparse checkout; no upstream source or generated data committed to this repository."
+}

@@ -9,3 +9,6 @@ dist/
 data/
 *.log
 .pytest_cache/
+
+# Local read-only course checkouts, databases, generated fixtures and credentials
+/.course/
