@@ -92,3 +92,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## 래스터 개별 막대 검증 후보
 `./.venv/Scripts/python.exe scripts/compare_expanded_raster_points.py` — 기존 Strict 기준, 실제 PDF 제목 및 두 표현의 개별 막대 라벨·수치·좌표를 대조. 다른 막대의 OCR 실패로 전체를 보류하지 않지만 대상 막대 라벨을 추정하지 않음. 전체 합의 v1은 보존. 평가 로그는 요약 및 막대별 진단, 상세 원본 관찰은 결과 JSON에 저장. 독립 시각 검수 전.
+
+## 래스터 누락 라벨 재인식 후보
+`./.venv/Scripts/python.exe scripts/compare_expanded_raster_labels.py` — v2 70/120 결과 재생. 원본 이미지의 누락 라벨만 검출 영역 내 잉크 크롭 및 4개 recognition-only 표현으로 재인식. 같은 라벨 2개 이상 일치하고 다른 이미지 표현의 라벨·수치·좌표와 일치할 때만 사용. 기존 정답 및 검색 고정, 미확인 라벨 추정 금지. 추가 모델 설치 없음. 독립 시각 검증 및 실제 서비스 통합 별도.
