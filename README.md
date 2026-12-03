@@ -50,3 +50,6 @@ R1 원저자 GilbertMoon, [원본 커밋](https://github.com/GilbertMoon/ai-agen
 
 ## Line OCR 후보 평가
 PR #5 PASS 기록을 기준으로 `./.venv/Scripts/python.exe scripts/evaluate_ocr_v3.py` 실행. 원래 PDF 검출 박스의 고유한 행만 자르고 기존 모델로 최대 4개 전처리 재인식. 기존 답변과 합의 검증 유지. 데이터베이스 변경 없이 data/results/ocr-v3-*.json에 기록. 개발용 평가이며 실제 서비스 미연결.
+
+## Recognition-only OCR 후보 평가
+PR #6 PASS 기록을 기준으로 `./.venv/Scripts/python.exe scripts/evaluate_ocr_v4.py` 실행. 혼합 언어 행의 OCR 검출 박스를 사용하되 검출 재실행 없이 문자 인식만 적용, 이전 모델과 합의/검증 규칙 유지. 순차 실험 전용이며 서비스 연결하지 않음. 기존 모델 캐시 사용, 추가 모델 설치 없음. data/results/ocr-v4-*.json에 관측 및 결과 저장.
