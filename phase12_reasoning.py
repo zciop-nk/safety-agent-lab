@@ -77,11 +77,9 @@ def terms(text):
     s=re.sub(r"(?<!\d)(?:1[0-2]|[1-9])\s*월|(?<!\d)[1-4]\s*분기|\bq[1-4]\b"," ",s,flags=re.I)
     for m in "january february march april may june july august september october november december".split():
         s=re.sub(r"\b(?:"+m+"|"+m[:3]+r")\b"," ",s,flags=re.I)
-    for name in ORDER:
-        # Korean particles may follow a recognized term; English word boundaries
-        # protect unrelated words. Sentinels are expanded only after substitution.
-        regex=ALIASES[name]
-        s=re.sub(r"(?<![a-z])(?:"+regex+r")(?![a-z])"," §"+name.replace("_","0")+"§ ",s,flags=re.I)
+    # Single pass so an already normalized concept cannot be rewritten.
+    pattern="|".join("(?P<"+name+">(?<![a-z])(?:"+ALIASES[name]+")(?![a-z]))" for name in ORDER)
+    s=re.sub(pattern,lambda m:" §"+m.lastgroup.replace("_","0")+"§ ",s,flags=re.I)
     # Protect canonical words from the Reader's Korean particle trimming.
     vals=[]
     for v in re.findall(r"§[a-z0-9]+§|[^\W_]+",s):

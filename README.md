@@ -95,3 +95,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## 래스터 누락 라벨 재인식 후보
 `./.venv/Scripts/python.exe scripts/compare_expanded_raster_labels.py` — v2 70/120 결과 재생. 원본 이미지의 누락 라벨만 검출 영역 내 잉크 크롭 및 4개 recognition-only 표현으로 재인식. 같은 라벨 2개 이상 일치하고 다른 이미지 표현의 라벨·수치·좌표와 일치할 때만 사용. 기존 정답 및 검색 고정, 미확인 라벨 추정 금지. 추가 모델 설치 없음. 독립 시각 검증 및 실제 서비스 통합 별도.
+
+## Phase 1·2 통합 고도화
+`& .\scripts\run_phase12.ps1 -IncludeCrossEncoder` — 단일 로컬 검증 및 통합 DEV 후보 평가. 옵션 없이 실행하면 추가 모델 다운로드 없음. OCR 일반/회전, 이중언어 슬롯, 명시적 계산, 페이지 다양화, 선택적 Cross-Encoder 순으로 전체 평가 게이트에 실패한 후보를 제외. 신규 답변만 원문/계산/관찰 근거 감사. 이전 답변은 재생, NLI 또는 독립 시각 검증 아님. Cross-Encoder는 Apache-2.0 `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` 고정 revision 265d6fb9678e8fc6b1adeda526533b2a1f1a7f07, 약 493MB 다운로드, 기존 .venv-embedding CPU 사용. 한국어 성능은 검증 대상. 결과 full 및 summary JSON 생성. 이 실험은 DEV 후보 선택이며 HOLDOUT/실제 서비스/지연 검증은 별도. 설치나 런타임 오류 시 해당 단계 표시, 실제 결과 미측정.
