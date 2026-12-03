@@ -74,3 +74,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## 구조화 답변 후보
 `./.venv/Scripts/python.exe scripts/compare_expanded_structured.py` — 검증된 Hybrid top5 저장 결과를 재생, 기존 답변 유지 후 보류 문항에서만 단위 헤더 및 실제 PDF 벡터 막대 분석 비교. 검색·추출 인덱스 재생성 없음. 표와 차트 결과 각각 기록. 기존 결과의 응답 시간을 재사용하므로 속도 비교 금지. 래스터·다국어·계산 미개선, 독립 검증 전.
+
+## 명시적 계산 후보
+`./.venv/Scripts/python.exe scripts/compare_expanded_calculation.py` — 구조화 후보 PASS 결과 재생, 두 페이지의 원문 수치·동일 단위·명시된 연산을 확인하고 합/차만 계산. 기존 답변 보존, 두 근거 페이지 제출. 암묵적 추론·복합 단위·현장 판단은 지원하지 않음. PDF 재추출/OCR 전체 실행/유료 호출 없음.
