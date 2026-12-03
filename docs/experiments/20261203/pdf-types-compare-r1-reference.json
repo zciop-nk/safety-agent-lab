@@ -1,0 +1,2508 @@
+{
+  "mode": "OFFLINE",
+  "embedding_model": "hash-v1",
+  "dataset": "evaluation/extended-v1.json",
+  "reader": "offline_extractive_key_value (deterministic, not an LLM)",
+  "summary": {
+    "baseline": {
+      "chunks": 9,
+      "embedding_calls": 7,
+      "ingest_ms": 1076,
+      "answer_accuracy": 0.3,
+      "answerable_accuracy": 0.087,
+      "evidence_accuracy": 0.1739,
+      "hit_at_1": 0.7826,
+      "hit_at_3": 0.7826,
+      "hit_at_5": 0.7826,
+      "mrr": 0.7826,
+      "element_hit_at_1": 0.2609,
+      "abstention_accuracy": 1.0,
+      "false_answer_rate": 0.0667,
+      "ocr_withheld_questions": 0,
+      "answerable_abstained": 19,
+      "mean_search_ms": 149.7
+    },
+    "improved": {
+      "chunks": 9,
+      "embedding_calls": 7,
+      "ingest_ms": 12440,
+      "answer_accuracy": 0.4667,
+      "answerable_accuracy": 0.3043,
+      "evidence_accuracy": 0.3043,
+      "hit_at_1": 0.7826,
+      "hit_at_3": 0.7826,
+      "hit_at_5": 0.7826,
+      "mrr": 0.7826,
+      "element_hit_at_1": 0.2609,
+      "abstention_accuracy": 1.0,
+      "false_answer_rate": 0.0,
+      "ocr_withheld_questions": 0,
+      "answerable_abstained": 16,
+      "mean_search_ms": 149.5
+    },
+    "advanced": {
+      "chunks": 27,
+      "embedding_calls": 0,
+      "ingest_ms": 475,
+      "answer_accuracy": 0.8,
+      "answerable_accuracy": 0.7391,
+      "evidence_accuracy": 0.7391,
+      "hit_at_1": 0.8696,
+      "hit_at_3": 0.9565,
+      "hit_at_5": 0.9565,
+      "mrr": 0.9058,
+      "element_hit_at_1": 0.7826,
+      "abstention_accuracy": 1.0,
+      "false_answer_rate": 0.0,
+      "ocr_withheld_questions": 3,
+      "answerable_abstained": 6,
+      "mean_search_ms": 131.6
+    }
+  },
+  "results": {
+    "baseline": {
+      "processing_version": "OFFLINE:page-char-v2:700:100:hash-v1:1536",
+      "ingestion": [
+        {
+          "document_id": "TYPE-TEXT-EN",
+          "status": "SUCCESS",
+          "version": 9,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": null,
+          "elapsed_ms": 247,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TEXT-KO",
+          "status": "SUCCESS",
+          "version": 10,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": null,
+          "elapsed_ms": 117,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TEXT-MIX",
+          "status": "SUCCESS",
+          "version": 11,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": null,
+          "elapsed_ms": 118,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TABLE",
+          "status": "SUCCESS",
+          "version": 12,
+          "chunks": 2,
+          "embedding_calls": 1,
+          "content_types": null,
+          "elapsed_ms": 98,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-CHART",
+          "status": "SUCCESS",
+          "version": 13,
+          "chunks": 2,
+          "embedding_calls": 1,
+          "content_types": null,
+          "elapsed_ms": 90,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-IMAGE",
+          "status": "SUCCESS",
+          "version": 14,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": null,
+          "elapsed_ms": 83,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-SCAN",
+          "status": "FAILED",
+          "error": "No searchable text; review the synthetic fixture.",
+          "version": null,
+          "chunks": 0,
+          "embedding_calls": 0,
+          "elapsed_ms": 130
+        },
+        {
+          "document_id": "TYPE-MIXED",
+          "status": "SUCCESS",
+          "version": 15,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": null,
+          "elapsed_ms": 193,
+          "activation": "ACTIVE"
+        }
+      ],
+      "chunks_total": 9,
+      "chunks_by_type": {
+        "text": {
+          "chunks": 9,
+          "utf8_bytes": 1663,
+          "longest_chars": 317,
+          "shortest_chars": 24,
+          "mean_chars": 131
+        }
+      },
+      "embedding_calls": 7,
+      "embedded_utf8_bytes (token upper bound)": 1663,
+      "ingest_ms_total": 1076,
+      "korean_chunk_roundtrip_sample": "현장 출입 절차 (가상 교육 자료) 1단계: 작업 구역을 확인한다. 2단계: 양중 장비를 점검한다. 3단계: 작업 인원 명단을 확인한다. 기록 보관 기간: 30일 작업발판 최대 하중: 150 kg, 풍속 10 m/s 초과 시 작업 중지. 온도 범위: -5 ℃ ~ 35 ℃, 점검 비율: 75% 양식 번호: 가-1/나-2 (개정 3)",
+      "metrics": {
+        "answer_accuracy": 0.3,
+        "answerable_accuracy": 0.087,
+        "evidence_accuracy": 0.1739,
+        "hit_at_1": 0.7826,
+        "hit_at_3": 0.7826,
+        "hit_at_5": 0.7826,
+        "mrr": 0.7826,
+        "element_hit_at_1": 0.2609,
+        "abstention_accuracy": 1.0,
+        "false_answer_rate": 0.0667,
+        "ocr_withheld_questions": 0,
+        "answerable_abstained": 19,
+        "mean_search_ms": 149.7,
+        "denominators": {
+          "all": 30,
+          "answerable": 23,
+          "unanswerable": 7
+        }
+      },
+      "by_pdf_type": {
+        "chart": {
+          "n": 5,
+          "correct": 1,
+          "hit_at_1": "4/4"
+        },
+        "image": {
+          "n": 4,
+          "correct": 2,
+          "hit_at_1": "1/2"
+        },
+        "mixed": {
+          "n": 5,
+          "correct": 1,
+          "hit_at_1": "4/4"
+        },
+        "scanned": {
+          "n": 5,
+          "correct": 1,
+          "hit_at_1": "0/4"
+        },
+        "table": {
+          "n": 5,
+          "correct": 1,
+          "hit_at_1": "4/4"
+        },
+        "text": {
+          "n": 6,
+          "correct": 3,
+          "hit_at_1": "5/5"
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 11,
+          "correct": 5,
+          "hit_at_1": "7/8"
+        },
+        "ko": {
+          "n": 11,
+          "correct": 1,
+          "hit_at_1": "7/10"
+        },
+        "mixed": {
+          "n": 8,
+          "correct": 3,
+          "hit_at_1": "4/5"
+        }
+      },
+      "items": [
+        {
+          "question_id": "E01",
+          "pdf_type": "text",
+          "language": "en",
+          "answerable": true,
+          "expected": "30 days",
+          "answer": "30 days",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3376
+          },
+          "search_ms": 73.6,
+          "withheld": []
+        },
+        {
+          "question_id": "E02",
+          "pdf_type": "text",
+          "language": "en",
+          "answerable": true,
+          "expected": "150 kg",
+          "answer": "150 kg",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3082
+          },
+          "search_ms": 68.6,
+          "withheld": []
+        },
+        {
+          "question_id": "E03",
+          "pdf_type": "text",
+          "language": "ko",
+          "answerable": true,
+          "expected": "30일",
+          "answer": "30일 작업발판 최대 하중: 150 kg",
+          "correct": false,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-KO",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1503
+          },
+          "search_ms": 207.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E04",
+          "pdf_type": "text",
+          "language": "ko",
+          "answerable": true,
+          "expected": "150 kg",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-KO",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1503
+          },
+          "search_ms": 85.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E05",
+          "pdf_type": "text",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "7일",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1925
+          },
+          "search_ms": 220.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E06",
+          "pdf_type": "text",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1925
+          },
+          "search_ms": 106.6,
+          "withheld": []
+        },
+        {
+          "question_id": "E07",
+          "pdf_type": "table",
+          "language": "en",
+          "answerable": true,
+          "expected": "8",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.138
+          },
+          "search_ms": 220.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E08",
+          "pdf_type": "table",
+          "language": "en",
+          "answerable": true,
+          "expected": "50",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.138
+          },
+          "search_ms": 117.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E09",
+          "pdf_type": "table",
+          "language": "ko",
+          "answerable": true,
+          "expected": "28",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2108
+          },
+          "search_ms": 105.9,
+          "withheld": []
+        },
+        {
+          "question_id": "E10",
+          "pdf_type": "table",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "14일",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 2,
+            "content_type": "text",
+            "score": 0.1054
+          },
+          "search_ms": 80.5,
+          "withheld": []
+        },
+        {
+          "question_id": "E11",
+          "pdf_type": "table",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 2,
+            "content_type": "text",
+            "score": 0.1054
+          },
+          "search_ms": 203.6,
+          "withheld": []
+        },
+        {
+          "question_id": "E12",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": true,
+          "expected": "15",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3922
+          },
+          "search_ms": 213.5,
+          "withheld": []
+        },
+        {
+          "question_id": "E13",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": true,
+          "expected": "8",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.4529
+          },
+          "search_ms": 93.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E14",
+          "pdf_type": "chart",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "5",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1601
+          },
+          "search_ms": 218.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E15",
+          "pdf_type": "chart",
+          "language": "ko",
+          "answerable": true,
+          "expected": "9",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 2,
+            "content_type": "text",
+            "score": 0.2357
+          },
+          "search_ms": 219.5,
+          "withheld": []
+        },
+        {
+          "question_id": "E16",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3397
+          },
+          "search_ms": 218.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E17",
+          "pdf_type": "image",
+          "language": "ko",
+          "answerable": true,
+          "expected": "비상정지 (STOP)",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-IMAGE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2981
+          },
+          "search_ms": 223.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E18",
+          "pdf_type": "image",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "커넥터 (Connector)",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": null,
+          "search_ms": 207.7,
+          "withheld": []
+        },
+        {
+          "question_id": "E19",
+          "pdf_type": "image",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-IMAGE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2582
+          },
+          "search_ms": 98.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E20",
+          "pdf_type": "image",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": null,
+          "search_ms": 330.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E21",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "OCR-2026-015",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.0962
+          },
+          "search_ms": 110.9,
+          "withheld": []
+        },
+        {
+          "question_id": "E22",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "B-03",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.0962
+          },
+          "search_ms": 114.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E23",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "2건",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.0833
+          },
+          "search_ms": 221.3,
+          "withheld": []
+        },
+        {
+          "question_id": "E24",
+          "pdf_type": "scanned",
+          "language": "en",
+          "answerable": true,
+          "expected": "2026-12-10",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.163
+          },
+          "search_ms": 115.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E25",
+          "pdf_type": "scanned",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2038
+          },
+          "search_ms": 105.3,
+          "withheld": []
+        },
+        {
+          "question_id": "E26",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": true,
+          "expected": "12",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1861
+          },
+          "search_ms": 90.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E27",
+          "pdf_type": "mixed",
+          "language": "en",
+          "answerable": true,
+          "expected": "110 cm",
+          "answer": "110 cm Table 3. 위험 유형별 건수 유형 건수 X 12 Y 8 Weekly near-miss (건) 0 5 W1 W2 그림 3. 개구부 위치도 * 집계 제외: 2건 (중복 보고)",
+          "correct": false,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1664
+          },
+          "search_ms": 104.5,
+          "withheld": []
+        },
+        {
+          "question_id": "E28",
+          "pdf_type": "mixed",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "5",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1861
+          },
+          "search_ms": 108.5,
+          "withheld": []
+        },
+        {
+          "question_id": "E29",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": true,
+          "expected": "2건",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1432
+          },
+          "search_ms": 110.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E30",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3328
+          },
+          "search_ms": 97.7,
+          "withheld": []
+        }
+      ]
+    },
+    "improved": {
+      "processing_version": "OFFLINE:structure-v1:700:100:hash-v1:1536",
+      "ingestion": [
+        {
+          "document_id": "TYPE-TEXT-EN",
+          "status": "SUCCESS",
+          "version": 16,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": {
+            "text": 1
+          },
+          "elapsed_ms": 1827,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TEXT-KO",
+          "status": "SUCCESS",
+          "version": 17,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": {
+            "text": 1
+          },
+          "elapsed_ms": 1387,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TEXT-MIX",
+          "status": "SUCCESS",
+          "version": 18,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": {
+            "text": 1
+          },
+          "elapsed_ms": 951,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TABLE",
+          "status": "SUCCESS",
+          "version": 19,
+          "chunks": 2,
+          "embedding_calls": 1,
+          "content_types": {
+            "text": 2
+          },
+          "elapsed_ms": 2824,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-CHART",
+          "status": "SUCCESS",
+          "version": 20,
+          "chunks": 2,
+          "embedding_calls": 1,
+          "content_types": {
+            "text": 2
+          },
+          "elapsed_ms": 1320,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-IMAGE",
+          "status": "SUCCESS",
+          "version": 21,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": {
+            "text": 1
+          },
+          "elapsed_ms": 802,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-SCAN",
+          "status": "FAILED",
+          "error": "No searchable text; review the synthetic fixture.",
+          "version": null,
+          "chunks": 0,
+          "embedding_calls": 0,
+          "elapsed_ms": 2144
+        },
+        {
+          "document_id": "TYPE-MIXED",
+          "status": "SUCCESS",
+          "version": 22,
+          "chunks": 1,
+          "embedding_calls": 1,
+          "content_types": {
+            "text": 1
+          },
+          "elapsed_ms": 1185,
+          "activation": "ACTIVE"
+        }
+      ],
+      "chunks_total": 9,
+      "chunks_by_type": {
+        "text": {
+          "chunks": 9,
+          "utf8_bytes": 1673,
+          "longest_chars": 319,
+          "shortest_chars": 24,
+          "mean_chars": 132
+        }
+      },
+      "embedding_calls": 7,
+      "embedded_utf8_bytes (token upper bound)": 1673,
+      "ingest_ms_total": 12440,
+      "korean_chunk_roundtrip_sample": "[현장 출입 절차 (가상 교육 자료)]\n1단계: 작업 구역을 확인한다.\n2단계: 양중 장비를 점검한다.\n3단계: 작업 인원 명단을 확인한다.\n기록 보관 기간: 30일\n작업발판 최대 하중: 150 kg, 풍속 10 m/s 초과 시 작업 중지.\n온도 범위: -5 ℃ ~ 35 ℃, 점검 비율: 75%\n양식 번호: 가-1/나-2 (개정 3)",
+      "metrics": {
+        "answer_accuracy": 0.4667,
+        "answerable_accuracy": 0.3043,
+        "evidence_accuracy": 0.3043,
+        "hit_at_1": 0.7826,
+        "hit_at_3": 0.7826,
+        "hit_at_5": 0.7826,
+        "mrr": 0.7826,
+        "element_hit_at_1": 0.2609,
+        "abstention_accuracy": 1.0,
+        "false_answer_rate": 0.0,
+        "ocr_withheld_questions": 0,
+        "answerable_abstained": 16,
+        "mean_search_ms": 149.5,
+        "denominators": {
+          "all": 30,
+          "answerable": 23,
+          "unanswerable": 7
+        }
+      },
+      "by_pdf_type": {
+        "chart": {
+          "n": 5,
+          "correct": 1,
+          "hit_at_1": "4/4"
+        },
+        "image": {
+          "n": 4,
+          "correct": 2,
+          "hit_at_1": "1/2"
+        },
+        "mixed": {
+          "n": 5,
+          "correct": 3,
+          "hit_at_1": "4/4"
+        },
+        "scanned": {
+          "n": 5,
+          "correct": 1,
+          "hit_at_1": "0/4"
+        },
+        "table": {
+          "n": 5,
+          "correct": 1,
+          "hit_at_1": "4/4"
+        },
+        "text": {
+          "n": 6,
+          "correct": 6,
+          "hit_at_1": "5/5"
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 11,
+          "correct": 6,
+          "hit_at_1": "7/8"
+        },
+        "ko": {
+          "n": 11,
+          "correct": 4,
+          "hit_at_1": "7/10"
+        },
+        "mixed": {
+          "n": 8,
+          "correct": 4,
+          "hit_at_1": "4/5"
+        }
+      },
+      "items": [
+        {
+          "question_id": "E01",
+          "pdf_type": "text",
+          "language": "en",
+          "answerable": true,
+          "expected": "30 days",
+          "answer": "30 days",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3376
+          },
+          "search_ms": 220.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E02",
+          "pdf_type": "text",
+          "language": "en",
+          "answerable": true,
+          "expected": "150 kg",
+          "answer": "150 kg",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3082
+          },
+          "search_ms": 129.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E03",
+          "pdf_type": "text",
+          "language": "ko",
+          "answerable": true,
+          "expected": "30일",
+          "answer": "30일",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-KO",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1503
+          },
+          "search_ms": 219.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E04",
+          "pdf_type": "text",
+          "language": "ko",
+          "answerable": true,
+          "expected": "150 kg",
+          "answer": "150 kg",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-KO",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1503
+          },
+          "search_ms": 97.5,
+          "withheld": []
+        },
+        {
+          "question_id": "E05",
+          "pdf_type": "text",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "7일",
+          "answer": "7일",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1925
+          },
+          "search_ms": 96.7,
+          "withheld": []
+        },
+        {
+          "question_id": "E06",
+          "pdf_type": "text",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1925
+          },
+          "search_ms": 94.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E07",
+          "pdf_type": "table",
+          "language": "en",
+          "answerable": true,
+          "expected": "8",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.138
+          },
+          "search_ms": 110.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E08",
+          "pdf_type": "table",
+          "language": "en",
+          "answerable": true,
+          "expected": "50",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.138
+          },
+          "search_ms": 95.3,
+          "withheld": []
+        },
+        {
+          "question_id": "E09",
+          "pdf_type": "table",
+          "language": "ko",
+          "answerable": true,
+          "expected": "28",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2108
+          },
+          "search_ms": 83.2,
+          "withheld": []
+        },
+        {
+          "question_id": "E10",
+          "pdf_type": "table",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "14일",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 2,
+            "content_type": "text",
+            "score": 0.1054
+          },
+          "search_ms": 240.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E11",
+          "pdf_type": "table",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 2,
+            "content_type": "text",
+            "score": 0.1054
+          },
+          "search_ms": 110.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E12",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": true,
+          "expected": "15",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3922
+          },
+          "search_ms": 211.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E13",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": true,
+          "expected": "8",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.4529
+          },
+          "search_ms": 338.2,
+          "withheld": []
+        },
+        {
+          "question_id": "E14",
+          "pdf_type": "chart",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "5",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1601
+          },
+          "search_ms": 103.7,
+          "withheld": []
+        },
+        {
+          "question_id": "E15",
+          "pdf_type": "chart",
+          "language": "ko",
+          "answerable": true,
+          "expected": "9",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 2,
+            "content_type": "text",
+            "score": 0.2357
+          },
+          "search_ms": 109.9,
+          "withheld": []
+        },
+        {
+          "question_id": "E16",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3397
+          },
+          "search_ms": 220.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E17",
+          "pdf_type": "image",
+          "language": "ko",
+          "answerable": true,
+          "expected": "비상정지 (STOP)",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-IMAGE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2981
+          },
+          "search_ms": 227.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E18",
+          "pdf_type": "image",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "커넥터 (Connector)",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": null,
+          "search_ms": 123.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E19",
+          "pdf_type": "image",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-IMAGE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2582
+          },
+          "search_ms": 234.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E20",
+          "pdf_type": "image",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": null,
+          "search_ms": 107.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E21",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "OCR-2026-015",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.0962
+          },
+          "search_ms": 106.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E22",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "B-03",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.0962
+          },
+          "search_ms": 223.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E23",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "2건",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.0833
+          },
+          "search_ms": 111.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E24",
+          "pdf_type": "scanned",
+          "language": "en",
+          "answerable": true,
+          "expected": "2026-12-10",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.163
+          },
+          "search_ms": 109.9,
+          "withheld": []
+        },
+        {
+          "question_id": "E25",
+          "pdf_type": "scanned",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2038
+          },
+          "search_ms": 105.7,
+          "withheld": []
+        },
+        {
+          "question_id": "E26",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": true,
+          "expected": "12",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1861
+          },
+          "search_ms": 223.9,
+          "withheld": []
+        },
+        {
+          "question_id": "E27",
+          "pdf_type": "mixed",
+          "language": "en",
+          "answerable": true,
+          "expected": "110 cm",
+          "answer": "110 cm",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1664
+          },
+          "search_ms": 106.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E28",
+          "pdf_type": "mixed",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "5",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1861
+          },
+          "search_ms": 108.6,
+          "withheld": []
+        },
+        {
+          "question_id": "E29",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": true,
+          "expected": "2건",
+          "answer": "2건",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1432
+          },
+          "search_ms": 103.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E30",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3328
+          },
+          "search_ms": 114.2,
+          "withheld": []
+        }
+      ]
+    },
+    "advanced": {
+      "processing_version": "OFFLINE:adaptive-v1+ocr-rapidocr-pad40-unclip1.8:700:100:hash-v1:1536",
+      "ingestion": [
+        {
+          "document_id": "TYPE-TEXT-EN",
+          "status": "SKIPPED",
+          "version": 1,
+          "chunks": null,
+          "embedding_calls": 0,
+          "content_types": null,
+          "elapsed_ms": 65,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TEXT-KO",
+          "status": "SKIPPED",
+          "version": 2,
+          "chunks": null,
+          "embedding_calls": 0,
+          "content_types": null,
+          "elapsed_ms": 57,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TEXT-MIX",
+          "status": "SKIPPED",
+          "version": 3,
+          "chunks": null,
+          "embedding_calls": 0,
+          "content_types": null,
+          "elapsed_ms": 66,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-TABLE",
+          "status": "SKIPPED",
+          "version": 4,
+          "chunks": null,
+          "embedding_calls": 0,
+          "content_types": null,
+          "elapsed_ms": 58,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-CHART",
+          "status": "SKIPPED",
+          "version": 5,
+          "chunks": null,
+          "embedding_calls": 0,
+          "content_types": null,
+          "elapsed_ms": 56,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-IMAGE",
+          "status": "SKIPPED",
+          "version": 6,
+          "chunks": null,
+          "embedding_calls": 0,
+          "content_types": null,
+          "elapsed_ms": 59,
+          "activation": "ACTIVE"
+        },
+        {
+          "document_id": "TYPE-SCAN",
+          "status": "SKIPPED",
+          "version": 7,
+          "chunks": null,
+          "embedding_calls": 0,
+          "content_types": null,
+          "elapsed_ms": 59,
+          "activation": "NO_CHANGE"
+        },
+        {
+          "document_id": "TYPE-MIXED",
+          "status": "SKIPPED",
+          "version": 8,
+          "chunks": null,
+          "embedding_calls": 0,
+          "content_types": null,
+          "elapsed_ms": 55,
+          "activation": "ACTIVE"
+        }
+      ],
+      "chunks_total": 27,
+      "chunks_by_type": {
+        "chart_point": {
+          "chunks": 6,
+          "utf8_bytes": 218,
+          "longest_chars": 38,
+          "shortest_chars": 28,
+          "mean_chars": 34
+        },
+        "footnote": {
+          "chunks": 1,
+          "utf8_bytes": 55,
+          "longest_chars": 37,
+          "shortest_chars": 37,
+          "mean_chars": 37
+        },
+        "image": {
+          "chunks": 3,
+          "utf8_bytes": 439,
+          "longest_chars": 142,
+          "shortest_chars": 72,
+          "mean_chars": 104
+        },
+        "ocr_text": {
+          "chunks": 3,
+          "utf8_bytes": 294,
+          "longest_chars": 107,
+          "shortest_chars": 45,
+          "mean_chars": 82
+        },
+        "table_row": {
+          "chunks": 9,
+          "utf8_bytes": 774,
+          "longest_chars": 87,
+          "shortest_chars": 34,
+          "mean_chars": 71
+        },
+        "text": {
+          "chunks": 5,
+          "utf8_bytes": 1107,
+          "longest_chars": 319,
+          "shortest_chars": 19,
+          "mean_chars": 153
+        }
+      },
+      "embedding_calls": 0,
+      "embedded_utf8_bytes (token upper bound)": 2887,
+      "ingest_ms_total": 475,
+      "korean_chunk_roundtrip_sample": "[현장 출입 절차 (가상 교육 자료)]\n1단계: 작업 구역을 확인한다.\n2단계: 양중 장비를 점검한다.\n3단계: 작업 인원 명단을 확인한다.\n기록 보관 기간: 30일\n작업발판 최대 하중: 150 kg, 풍속 10 m/s 초과 시 작업 중지.\n온도 범위: -5 ℃ ~ 35 ℃, 점검 비율: 75%\n양식 번호: 가-1/나-2 (개정 3)",
+      "metrics": {
+        "answer_accuracy": 0.8,
+        "answerable_accuracy": 0.7391,
+        "evidence_accuracy": 0.7391,
+        "hit_at_1": 0.8696,
+        "hit_at_3": 0.9565,
+        "hit_at_5": 0.9565,
+        "mrr": 0.9058,
+        "element_hit_at_1": 0.7826,
+        "abstention_accuracy": 1.0,
+        "false_answer_rate": 0.0,
+        "ocr_withheld_questions": 3,
+        "answerable_abstained": 6,
+        "mean_search_ms": 131.6,
+        "denominators": {
+          "all": 30,
+          "answerable": 23,
+          "unanswerable": 7
+        }
+      },
+      "by_pdf_type": {
+        "chart": {
+          "n": 5,
+          "correct": 3,
+          "hit_at_1": "4/4"
+        },
+        "image": {
+          "n": 4,
+          "correct": 2,
+          "hit_at_1": "1/2"
+        },
+        "mixed": {
+          "n": 5,
+          "correct": 5,
+          "hit_at_1": "4/4"
+        },
+        "scanned": {
+          "n": 5,
+          "correct": 3,
+          "hit_at_1": "3/4"
+        },
+        "table": {
+          "n": 5,
+          "correct": 5,
+          "hit_at_1": "4/4"
+        },
+        "text": {
+          "n": 6,
+          "correct": 6,
+          "hit_at_1": "4/5"
+        }
+      },
+      "by_language": {
+        "en": {
+          "n": 11,
+          "correct": 10,
+          "hit_at_1": "7/8"
+        },
+        "ko": {
+          "n": 11,
+          "correct": 8,
+          "hit_at_1": "9/10"
+        },
+        "mixed": {
+          "n": 8,
+          "correct": 6,
+          "hit_at_1": "4/5"
+        }
+      },
+      "items": [
+        {
+          "question_id": "E01",
+          "pdf_type": "text",
+          "language": "en",
+          "answerable": true,
+          "expected": "30 days",
+          "answer": "30 days",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3376
+          },
+          "search_ms": 107.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E02",
+          "pdf_type": "text",
+          "language": "en",
+          "answerable": true,
+          "expected": "150 kg",
+          "answer": "150 kg",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3082
+          },
+          "search_ms": 221.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E03",
+          "pdf_type": "text",
+          "language": "ko",
+          "answerable": true,
+          "expected": "30일",
+          "answer": "30일",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-KO",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1503
+          },
+          "search_ms": 113.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E04",
+          "pdf_type": "text",
+          "language": "ko",
+          "answerable": true,
+          "expected": "150 kg",
+          "answer": "150 kg",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 3,
+          "element_rank": 3,
+          "top1": {
+            "document_id": "TYPE-SCAN",
+            "page": 2,
+            "content_type": "ocr_text",
+            "score": 0.2554
+          },
+          "search_ms": 103.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E05",
+          "pdf_type": "text",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "7일",
+          "answer": "7일",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1925
+          },
+          "search_ms": 107.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E06",
+          "pdf_type": "text",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-MIX",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.1925
+          },
+          "search_ms": 108.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E07",
+          "pdf_type": "table",
+          "language": "en",
+          "answerable": true,
+          "expected": "8",
+          "answer": "8",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "table_row",
+            "score": 0.202
+          },
+          "search_ms": 107.6,
+          "withheld": []
+        },
+        {
+          "question_id": "E08",
+          "pdf_type": "table",
+          "language": "en",
+          "answerable": true,
+          "expected": "50",
+          "answer": "50",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "table_row",
+            "score": 0.202
+          },
+          "search_ms": 105.5,
+          "withheld": []
+        },
+        {
+          "question_id": "E09",
+          "pdf_type": "table",
+          "language": "ko",
+          "answerable": true,
+          "expected": "28",
+          "answer": "28",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 1,
+            "content_type": "table_row",
+            "score": 0.3086
+          },
+          "search_ms": 105.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E10",
+          "pdf_type": "table",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "14일",
+          "answer": "14일",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 2,
+            "content_type": "table_row",
+            "score": 0.1443
+          },
+          "search_ms": 231.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E11",
+          "pdf_type": "table",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TABLE",
+            "page": 2,
+            "content_type": "table_row",
+            "score": 0.1443
+          },
+          "search_ms": 110.1,
+          "withheld": []
+        },
+        {
+          "question_id": "E12",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": true,
+          "expected": "15",
+          "answer": "15",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "chart_point",
+            "score": 0.5774
+          },
+          "search_ms": 108.9,
+          "withheld": []
+        },
+        {
+          "question_id": "E13",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": true,
+          "expected": "8",
+          "answer": "8",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "chart_point",
+            "score": 0.5
+          },
+          "search_ms": 107.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E14",
+          "pdf_type": "chart",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "5",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "chart_point",
+            "score": 0.2357
+          },
+          "search_ms": 103.3,
+          "withheld": []
+        },
+        {
+          "question_id": "E15",
+          "pdf_type": "chart",
+          "language": "ko",
+          "answerable": true,
+          "expected": "9",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 2,
+            "content_type": "image",
+            "score": 0.1849
+          },
+          "search_ms": 88.2,
+          "withheld": []
+        },
+        {
+          "question_id": "E16",
+          "pdf_type": "chart",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-CHART",
+            "page": 1,
+            "content_type": "chart_point",
+            "score": 0.5
+          },
+          "search_ms": 96.7,
+          "withheld": []
+        },
+        {
+          "question_id": "E17",
+          "pdf_type": "image",
+          "language": "ko",
+          "answerable": true,
+          "expected": "비상정지 (STOP)",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": 2,
+          "top1": {
+            "document_id": "TYPE-IMAGE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.3333
+          },
+          "search_ms": 97.0,
+          "withheld": [
+            {
+              "rank": 2,
+              "document_id": "TYPE-IMAGE",
+              "page": 1,
+              "content_type": "image",
+              "value": "비상정지 (ST OP)",
+              "reason": "ocr_word_fragment"
+            }
+          ]
+        },
+        {
+          "question_id": "E18",
+          "pdf_type": "image",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "커넥터 (Connector)",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": null,
+          "search_ms": 105.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E19",
+          "pdf_type": "image",
+          "language": "mixed",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-IMAGE",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2887
+          },
+          "search_ms": 230.6,
+          "withheld": []
+        },
+        {
+          "question_id": "E20",
+          "pdf_type": "image",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": null,
+          "search_ms": 107.4,
+          "withheld": []
+        },
+        {
+          "question_id": "E21",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "OCR-2026-015",
+          "answer": "OCR-2026-015",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-SCAN",
+            "page": 1,
+            "content_type": "ocr_text",
+            "score": 0.2357
+          },
+          "search_ms": 105.5,
+          "withheld": []
+        },
+        {
+          "question_id": "E22",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "B-03",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-SCAN",
+            "page": 1,
+            "content_type": "ocr_text",
+            "score": 0.2357
+          },
+          "search_ms": 108.6,
+          "withheld": [
+            {
+              "rank": 1,
+              "document_id": "TYPE-SCAN",
+              "page": 1,
+              "content_type": "ocr_text",
+              "value": "B -03",
+              "reason": "ocr_code_split"
+            }
+          ]
+        },
+        {
+          "question_id": "E23",
+          "pdf_type": "scanned",
+          "language": "ko",
+          "answerable": true,
+          "expected": "2건",
+          "answer": "2건",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-SCAN",
+            "page": 1,
+            "content_type": "ocr_text",
+            "score": 0.2722
+          },
+          "search_ms": 138.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E24",
+          "pdf_type": "scanned",
+          "language": "en",
+          "answerable": true,
+          "expected": "2026-12-10",
+          "answer": null,
+          "correct": false,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": 2,
+          "element_rank": 2,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.163
+          },
+          "search_ms": 216.3,
+          "withheld": [
+            {
+              "rank": 2,
+              "document_id": "TYPE-SCAN",
+              "page": 2,
+              "content_type": "ocr_text",
+              "value": "20 26-12-1 0",
+              "reason": "ocr_digit_split"
+            }
+          ]
+        },
+        {
+          "question_id": "E25",
+          "pdf_type": "scanned",
+          "language": "en",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-TEXT-EN",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.2038
+          },
+          "search_ms": 116.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E26",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": true,
+          "expected": "12",
+          "answer": "12",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "table_row",
+            "score": 0.4523
+          },
+          "search_ms": 257.8,
+          "withheld": []
+        },
+        {
+          "question_id": "E27",
+          "pdf_type": "mixed",
+          "language": "en",
+          "answerable": true,
+          "expected": "110 cm",
+          "answer": "110 cm",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 2,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "footnote",
+            "score": 0.1581
+          },
+          "search_ms": 109.0,
+          "withheld": []
+        },
+        {
+          "question_id": "E28",
+          "pdf_type": "mixed",
+          "language": "mixed",
+          "answerable": true,
+          "expected": "5",
+          "answer": "5",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "chart_point",
+            "score": 0.6124
+          },
+          "search_ms": 105.2,
+          "withheld": []
+        },
+        {
+          "question_id": "E29",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": true,
+          "expected": "2건",
+          "answer": "2건",
+          "correct": true,
+          "abstained": false,
+          "evidence_correct": true,
+          "rank": 1,
+          "element_rank": 1,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "footnote",
+            "score": 0.4082
+          },
+          "search_ms": 216.2,
+          "withheld": []
+        },
+        {
+          "question_id": "E30",
+          "pdf_type": "mixed",
+          "language": "ko",
+          "answerable": false,
+          "expected": "ABSTAIN",
+          "answer": null,
+          "correct": true,
+          "abstained": true,
+          "evidence_correct": false,
+          "rank": null,
+          "element_rank": null,
+          "top1": {
+            "document_id": "TYPE-MIXED",
+            "page": 1,
+            "content_type": "text",
+            "score": 0.4671
+          },
+          "search_ms": 111.0,
+          "withheld": []
+        }
+      ]
+    }
+  }
+}

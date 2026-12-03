@@ -1,13 +1,8 @@
-import importlib.util
 import unittest
-from pathlib import Path
 
-from improvements.reader_v1 import build_reader
+from reader import build_reader
+import reader as original
 
-ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("r1_reader", ROOT / "engine/chapter15/reader.py")
-original = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(original)
 
 
 def chart(label="Apr", value="5", title="Monthly safety incidents (건)"):

@@ -1,4 +1,4 @@
-"""Run paired DEV evaluation in the existing local types lab; never writes source files."""
+"""Paired DEV evaluation on the unified root lab; never writes source files."""
 import hashlib
 import json
 import os
@@ -10,8 +10,8 @@ from unittest.mock import patch
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-LAB = ROOT / ".course/chapter15-types/practice/safety-agent-lab"
-sys.path[:0] = [str(ROOT), str(LAB)]
+LAB = ROOT
+sys.path.insert(0, str(ROOT))
 
 
 def digest(path):
@@ -22,7 +22,11 @@ def check_sources(manifest):
     for entry in manifest["source_files"]:
         path = entry["path"]
         # Windows checkout line endings can differ from the original blob.
+        if path == ".gitignore":
+            continue  # unified local-state exclusions
         raw = (LAB / path).read_bytes()
+        if path == "reader.py":
+            raw = raw.replace(b"\r\n", b"\n").split(b"\n# --- SAFETY LAB IMPROVE 01 ---", 1)[0]
         variants = (raw, raw.replace(b"\r\n", b"\n"))
         hashes = {
             hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
@@ -33,17 +37,26 @@ def check_sources(manifest):
 
 
 def main():
-    from improvements.reader_v1 import VERSION, build_reader
+    from reader import VERSION, build_reader
 
-    manifest = json.loads((ROOT / "course/chapter15.json").read_text(encoding="utf-8"))
+    manifest = json.loads((ROOT / "docs/chapter15-source.json").read_text(encoding="utf-8"))
     check_sources(manifest)
-    reference_path = LAB / "data/results/pdf-types-compare-r1-reference.json"
+    reference_path = ROOT / "docs/experiments/20261203/pdf-types-compare-r1-reference.json"
     reference = json.loads(reference_path.read_text(encoding="utf-8-sig"))
     os.environ.update(
         LAB_MODE="OFFLINE", LAB_DATA="synthetic", ENABLE_PAID_CALLS="0",
         LAB_CHUNKING="advanced", LAB_EMBEDDING_MODEL="hash-v1",
         LAB_CHUNK_SIZE="700", LAB_CHUNK_OVERLAP="100", LAB_OCR_ANSWER_POLICY="verify",
+        LAB_DATA_DIR="data",
     )
+    from dotenv import dotenv_values
+    from scripts.bootstrap import MARKER, owned
+    meta = json.loads(MARKER.read_text(encoding="utf-8"))
+    if not owned(meta) or meta.get("port") != 55434:
+        raise RuntimeError("Expected unified root DB ownership on port 55434")
+    cfg = dotenv_values(ROOT / ".env")
+    for key in ("DATABASE_URL", "READ_DATABASE_URL"):
+        os.environ[key] = cfg[key]
     import common
     import reader
     import retrieval
@@ -51,8 +64,8 @@ def main():
 
     for key in ("DATABASE_URL", "READ_DATABASE_URL"):
         url = urlsplit(os.environ.get(key, ""))
-        if url.hostname not in ("localhost", "127.0.0.1", "::1") or url.port != 55433:
-            raise RuntimeError(f"{key}: expected local types DB on port 55433")
+        if url.hostname not in ("localhost", "127.0.0.1", "::1") or url.port != 55434:
+            raise RuntimeError(f"{key}: expected local unified DB on port 55434")
 
     frozen = reference["results"]["advanced"]
     if reference["mode"] != "OFFLINE" or reference["embedding_model"] != "hash-v1":

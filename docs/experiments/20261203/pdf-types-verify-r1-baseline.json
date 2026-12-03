@@ -1,0 +1,341 @@
+[
+  {
+    "document_id": "TYPE-TEXT-EN",
+    "file": "text-en.pdf",
+    "language": "en",
+    "expected_type": "text",
+    "detected_type": "text",
+    "page_types": {
+      "1": "text",
+      "2": "blank"
+    },
+    "ocr_engine": "rapidocr",
+    "elapsed_ms": 3800,
+    "structured_text": {
+      "wer": 0.0,
+      "cer": 0.0,
+      "cer_ignoring_spaces": 0.0,
+      "missing_chars": 0,
+      "missing_sample": "",
+      "numbers_units_preserved": "12/12",
+      "line_order_preserved": true,
+      "hangul_expected": 0,
+      "hangul_extracted": 0,
+      "replacement_chars": 0
+    },
+    "plain_text_get_text": {
+      "wer": 0.0,
+      "cer": 0.0,
+      "cer_ignoring_spaces": 0.0,
+      "missing_chars": 0,
+      "missing_sample": "",
+      "numbers_units_preserved": "12/12",
+      "line_order_preserved": true,
+      "hangul_expected": 0,
+      "hangul_extracted": 0,
+      "replacement_chars": 0
+    },
+    "blank_page_reported": true
+  },
+  {
+    "document_id": "TYPE-TEXT-KO",
+    "file": "text-ko.pdf",
+    "language": "ko",
+    "expected_type": "text",
+    "detected_type": "text",
+    "page_types": {
+      "1": "text",
+      "2": "blank"
+    },
+    "ocr_engine": "rapidocr",
+    "elapsed_ms": 832,
+    "structured_text": {
+      "wer": 0.0,
+      "cer": 0.0,
+      "cer_ignoring_spaces": 0.0,
+      "missing_chars": 0,
+      "missing_sample": "",
+      "numbers_units_preserved": "12/12",
+      "line_order_preserved": true,
+      "hangul_expected": 87,
+      "hangul_extracted": 87,
+      "replacement_chars": 0
+    },
+    "plain_text_get_text": {
+      "wer": 0.0,
+      "cer": 0.0,
+      "cer_ignoring_spaces": 0.0,
+      "missing_chars": 0,
+      "missing_sample": "",
+      "numbers_units_preserved": "12/12",
+      "line_order_preserved": true,
+      "hangul_expected": 87,
+      "hangul_extracted": 87,
+      "replacement_chars": 0
+    },
+    "blank_page_reported": true
+  },
+  {
+    "document_id": "TYPE-TEXT-MIX",
+    "file": "text-mix.pdf",
+    "language": "mixed",
+    "expected_type": "text",
+    "detected_type": "text",
+    "page_types": {
+      "1": "text",
+      "2": "blank"
+    },
+    "ocr_engine": "rapidocr",
+    "elapsed_ms": 893,
+    "structured_text": {
+      "wer": 0.0,
+      "cer": 0.0,
+      "cer_ignoring_spaces": 0.0,
+      "missing_chars": 0,
+      "missing_sample": "",
+      "numbers_units_preserved": "4/4",
+      "line_order_preserved": true,
+      "hangul_expected": 38,
+      "hangul_extracted": 38,
+      "replacement_chars": 0
+    },
+    "plain_text_get_text": {
+      "wer": 0.0,
+      "cer": 0.0,
+      "cer_ignoring_spaces": 0.0,
+      "missing_chars": 0,
+      "missing_sample": "",
+      "numbers_units_preserved": "4/4",
+      "line_order_preserved": true,
+      "hangul_expected": 38,
+      "hangul_extracted": 38,
+      "replacement_chars": 0
+    },
+    "blank_page_reported": true
+  },
+  {
+    "document_id": "TYPE-TABLE",
+    "file": "table.pdf",
+    "language": "mixed",
+    "expected_type": "table",
+    "detected_type": "table",
+    "page_types": {
+      "1": "text",
+      "2": "text"
+    },
+    "ocr_engine": "rapidocr",
+    "elapsed_ms": 1515,
+    "tables": [
+      {
+        "page": 1,
+        "detected": true,
+        "shape_expected": [
+          5,
+          4
+        ],
+        "shape_extracted": [
+          5,
+          4
+        ],
+        "header_exact": true,
+        "data_cells_correct": "16/16",
+        "title_exact": true
+      },
+      {
+        "page": 2,
+        "detected": true,
+        "shape_expected": [
+          4,
+          3
+        ],
+        "shape_extracted": [
+          4,
+          3
+        ],
+        "header_exact": true,
+        "data_cells_correct": "9/9",
+        "title_exact": true
+      }
+    ]
+  },
+  {
+    "document_id": "TYPE-CHART",
+    "file": "chart.pdf",
+    "language": "mixed",
+    "expected_type": "chart",
+    "detected_type": "mixed",
+    "page_types": {
+      "1": "text",
+      "2": "text"
+    },
+    "ocr_engine": "rapidocr",
+    "elapsed_ms": 10760,
+    "charts": [
+      {
+        "page": 1,
+        "kind": "vector",
+        "vector_chart_detected": true,
+        "points_correct": "4/4",
+        "title_exact": true,
+        "raster_status": null,
+        "raster_ocr_lines": null
+      },
+      {
+        "page": 2,
+        "kind": "raster",
+        "vector_chart_detected": false,
+        "points_correct": "0/3",
+        "title_exact": false,
+        "raster_status": "RASTER_NOT_PARSED (values not extracted)",
+        "raster_ocr_lines": [
+          "분기별 아차사고 ( 건)",
+          "1 0",
+          "5",
+          "0",
+          "1분기",
+          "2 분기",
+          "3분기"
+        ]
+      }
+    ]
+  },
+  {
+    "document_id": "TYPE-IMAGE",
+    "file": "image.pdf",
+    "language": "mixed",
+    "expected_type": "image",
+    "detected_type": "image",
+    "page_types": {
+      "1": "text"
+    },
+    "ocr_engine": "rapidocr",
+    "elapsed_ms": 3901,
+    "image": {
+      "detected": true,
+      "bbox": [
+        45.3,
+        80.0,
+        544.7,
+        283.0
+      ],
+      "caption": "그림 1. 제어반 배치도 (Figure 1)",
+      "ocr_status": "OK",
+      "ocr_vs_labels": {
+        "wer": 1.3333,
+        "cer": 0.3881,
+        "cer_ignoring_spaces": 0.3214,
+        "missing_chars": 1,
+        "missing_sample": "l",
+        "numbers_units_preserved": "0/0",
+        "line_order_preserved": false,
+        "hangul_expected": 13,
+        "hangul_extracted": 13,
+        "replacement_chars": 0
+      },
+      "visual_only_facts": {
+        "B color": "red",
+        "C position": "below B"
+      },
+      "visual_description": "NOT_ANALYZED (requires an approved vision model)"
+    }
+  },
+  {
+    "document_id": "TYPE-SCAN",
+    "file": "scan.pdf",
+    "language": "mixed",
+    "expected_type": "scanned",
+    "detected_type": "scanned",
+    "page_types": {
+      "1": "scanned",
+      "2": "scanned",
+      "3": "scanned"
+    },
+    "ocr_engine": "rapidocr",
+    "elapsed_ms": 11757,
+    "ocr_pages": [
+      {
+        "page": 1,
+        "render_dpi": 300,
+        "detected_scanned": true,
+        "text_layer_chars": 0,
+        "ocr_status": "LOW_CONFIDENCE",
+        "mean_confidence": 0.9066,
+        "low_confidence_lines": [
+          "9 :궁"
+        ],
+        "wer": 1.5294,
+        "cer": 0.2632,
+        "cer_ignoring_spaces": 0.0506,
+        "missing_chars": 4,
+        "missing_sample": "6건료완",
+        "numbers_units_preserved": "8/9",
+        "line_order_preserved": false,
+        "hangul_expected": 26,
+        "hangul_extracted": 24,
+        "replacement_chars": 0
+      },
+      {
+        "page": 2,
+        "render_dpi": 300,
+        "detected_scanned": true,
+        "text_layer_chars": 0,
+        "ocr_status": "OK",
+        "mean_confidence": 0.9028,
+        "low_confidence_lines": [],
+        "wer": 2.7,
+        "cer": 0.2838,
+        "cer_ignoring_spaces": 0.0154,
+        "missing_chars": 1,
+        "missing_sample": "S",
+        "numbers_units_preserved": "3/3",
+        "line_order_preserved": false,
+        "hangul_expected": 0,
+        "hangul_extracted": 0,
+        "replacement_chars": 0
+      },
+      {
+        "page": 3,
+        "render_dpi": 60,
+        "detected_scanned": true,
+        "text_layer_chars": 0,
+        "ocr_status": "OK",
+        "mean_confidence": 0.9072,
+        "low_confidence_lines": [],
+        "wer": 4.4,
+        "cer": 1.0357,
+        "cer_ignoring_spaces": 0.5,
+        "missing_chars": 1,
+        "missing_sample": "l",
+        "numbers_units_preserved": "1/1",
+        "line_order_preserved": false,
+        "hangul_expected": 0,
+        "hangul_extracted": 0,
+        "replacement_chars": 0
+      }
+    ]
+  },
+  {
+    "document_id": "TYPE-MIXED",
+    "file": "mixed.pdf",
+    "language": "mixed",
+    "expected_type": "mixed",
+    "detected_type": "mixed",
+    "page_types": {
+      "1": "text"
+    },
+    "ocr_engine": "rapidocr",
+    "elapsed_ms": 3704,
+    "mixed": {
+      "two_column_detected": true,
+      "body_order_structured": true,
+      "body_order_plain_get_text": false,
+      "table_cells_correct": true,
+      "chart_points_correct": true,
+      "figure_ocr": [
+        "Z: 개구부 표시(Opening)"
+      ],
+      "footnote_detected": true,
+      "table_text_also_in_body": false
+    }
+  }
+]

@@ -1,6 +1,6 @@
 # 출처 및 재사용 원칙
 
-교수님 Starter Kit (고정 SHA는 COURSE_MAP 참조): generate_fixture.py, generate_pdf_types.py, evaluation/synthetic-v1.json, extended-v1.json, retrieval-v1.json, extraction.py, ocr.py, chunking.py, pipeline.py, schema.sql, retrieval.py, reader.py, evaluate.py, app.py, dashboard.py, MCP 및 tests. 수업 활용이 허용된다는 사용자 설명에 따라 필요한 39개 원본 파일을 별도 경로에 포함했다. 원저자와 원본 blob SHA는 course/chapter15.json에 기록한다. 저장소 트리에서 LICENSE 파일을 찾지 못했으므로 공개 재배포 권한은 별도 확인이 필요하다. 자체 개선 모듈은 원본과 분리한다.
+교수님 Starter Kit (고정 SHA는 COURSE_MAP 참조): generate_fixture.py, generate_pdf_types.py, evaluation/synthetic-v1.json, extended-v1.json, retrieval-v1.json, extraction.py, ocr.py, chunking.py, pipeline.py, schema.sql, retrieval.py, reader.py, evaluate.py, app.py, dashboard.py, MCP 및 tests. 수업 활용이 허용된다는 사용자 설명에 따라 필요한 39개 원본 파일을 루트 구조로 통합했다. 원저자와 원본 blob SHA는 docs/chapter15-source.json에 기록한다. 저장소 트리에서 LICENSE 파일을 찾지 못했으므로 공개 재배포 권한은 별도 확인이 필요하다. 자체 개선 모듈은 원본과 분리한다.
 
 PROJECT LAB v8.0 (사용자 제공): p.6 Work 1:N Run 및 동일 조건 비교, p.11~15 Notebook 디자인, p.24/26~29 스튜디오·저널·작업·근거·전이, p.34 RAG 파이프라인, p.52~53 시각화, p.61 RunRecord. 팀/반/운영진 기능은 제외. 예시 수치는 실측이 아님. PDF 원본이나 N팀 소스는 복제하지 않는다.
 
