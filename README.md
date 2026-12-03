@@ -83,3 +83,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## 다국어 검색 후 답변 재검증
 `./.venv/Scripts/python.exe scripts/compare_expanded_semantic_answers.py` — 저장된 semantic 결과 3종 top5의 청크 내용을 실제 PDF 추출 결과와 확인한 뒤 동일 Reader/OCR/표·벡터/계산 스택으로 답변을 새로 생성. Hybrid 기준선 재현 및 정답/근거/오답 회귀 평가. 신규 모델 설치나 임베딩 재계산 불필요. 검색은 재생, 답변은 실제 실행. 서비스 채택 및 지연 측정 아님.
+
+## 의미 기반 필드 Reader 후보
+`./.venv/Scripts/python.exe scripts/compare_expanded_semantic_fields.py --python ./.venv-embedding/Scripts/python.exe --model-path ./data/models/multilingual-e5-small` — E5 답변 재생 기준선 63/120의 보류 문항에서만 원문 텍스트 수치/날짜 필드 후보 검증 및 E5 유사도 비교. 원문과 단위/기간 확인. 두 고정 운영점 평가, 기존 정답 보존. 유사도는 의미 함의의 증명이 아님. 래스터/OCR 및 암묵적 계산 미지원. 실제 측정 전.
