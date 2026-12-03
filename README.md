@@ -65,3 +65,9 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## 확장 DEV 사양 검수와 기준선
 기존 생성 결과 보존. `./.venv/Scripts/python.exe scripts/review_expanded_dev.py`로 별도 review-v1 생성 후 `./.venv/Scripts/python.exe scripts/evaluate_expanded_dev.py`. 기존 DB를 사용하지 않는 in-memory hash-v1 평가이며 실제 PostgreSQL 성능과 구분. 원문 이미지 시각 검수 대기, 엄격 문자열·페이지 단위 근거 채점, 신규 DEV 잠정 결과만 기록. 독립 HOLDOUT 미생성.
+
+## 확장 DEV 검색 비교
+`./.venv/Scripts/python.exe scripts/compare_expanded_hash.py` — 저장된 120문항 기준선과 동일 청크/Reader를 사용해 기존 hash-v1 및 한국어 글자 bigram hash-ko-v1 비교. 정답·검색 순위 재현, 검색 개선/정답 개선 구분. 신규 모델 없음, 기존 DB 변경 없음. 기준선 파일 및 해시 고정. 두 번째 실행의 warm OCR 캐시로 응답 속도는 공정하게 비교할 수 없음.
+
+## Hybrid DEV 후보
+`./.venv/Scripts/python.exe scripts/compare_expanded_hybrid.py` — hash-ko 단독 실패 이후 hash-v1/hash-ko-v1/BM25 각 top10, RRF k=60, 최종 top5 비교. 기존 120문항 기준선 재현 필수. `./.venv/Scripts/python.exe scripts/diagnose_expanded_dev.py`는 기존 결과의 실제 청크/보류 로그를 출력. 기존 DB·모델 설치·유료 호출 없음. 신규 실측 전.
