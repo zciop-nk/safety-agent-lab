@@ -86,12 +86,41 @@ def expected_fragment(d,element):
     return None
 
 
+def repair_line_box(page, box, fragment):
+    """Recover a uniquely matching actual PDF line with the same vertical anchor.
+
+    Only expand the right boundary of a line region; never search other pages,
+    replace text, or expand table-cell evidence.
+    """
+    target=compact(fragment)
+    candidates=[]
+    for block in page.get_text("dict")["blocks"]:
+        for line in block.get("lines",[]):
+            if compact("".join(s["text"] for s in line["spans"]))!=target:
+                continue
+            rect=pymupdf.Rect(line["bbox"])
+            if abs(rect.x0-box.x0)>1 or rect.y0<box.y0 or rect.y1>box.y1 or rect.x1<=box.x1:
+                continue
+            candidates.append(rect)
+    if len(candidates)!=1:
+        return None
+    rect=candidates[0]
+    expanded=pymupdf.Rect(box.x0,box.y0,min(page.rect.x1,rect.x1+1),box.y1)
+    if not page.rect.contains(expanded) or compact(page.get_text(clip=expanded))!=target:
+        return None
+    return expanded
+
+
 def audit_regions(specs,paths,evaluation):
     audited={}
     for q in evaluation:
         for e in q["expected_evidence"]:
             key=(e["document_id"],e["element_id"])
             if key in audited:
+                prior=audited[key]
+                if e["page"]!=prior["page"] or e["bbox"]!=prior["original_bbox"]:
+                    raise RuntimeError("Inconsistent evidence location: "+str(key))
+                e["bbox"]=list(prior["bbox"])
                 continue
             doc_id,element=key
             d=specs[doc_id]
@@ -100,6 +129,7 @@ def audit_regions(specs,paths,evaluation):
                 box=pymupdf.Rect(e["bbox"])
                 if box.is_empty or not page.rect.contains(box):
                     raise RuntimeError("Invalid evidence region: "+str(key))
+                original_box=list(e["bbox"])
                 raster=d["pdf_type"] in ("image","scanned") or (d["pdf_type"]=="chart" and d.get("raster"))
                 if raster:
                     if not any(pymupdf.Rect(i["bbox"]).contains(box) for i in page.get_image_info()):
@@ -111,10 +141,15 @@ def audit_regions(specs,paths,evaluation):
                     status="VECTOR_GEOMETRY_PRESENT"
                 else:
                     fragment=expected_fragment(d,element)
-                    if fragment is None or compact(fragment) not in compact(page.get_text(clip=box)):
-                        raise RuntimeError("Text evidence mismatch: "+str(key))
                     status="TEXT_MATCH"
-                audited[key]={"document_id":doc_id,"element_id":element,"page":e["page"],"bbox":e["bbox"],"status":status}
+                    if fragment is None or compact(fragment) not in compact(page.get_text(clip=box)):
+                        expanded=repair_line_box(page,box,fragment) if fragment and "lines" in d else None
+                        if expanded is None:
+                            raise RuntimeError("Text evidence mismatch: "+str(key)+"; expected="+repr(fragment)+"; clipped="+repr(page.get_text(clip=box)))
+                        box=expanded
+                        status="TEXT_BBOX_REPAIRED"
+                    e["bbox"]=[round(v,3) for v in box]
+                audited[key]={"document_id":doc_id,"element_id":element,"page":e["page"],"bbox":e["bbox"],"original_bbox":original_box,"status":status}
     return list(audited.values())
 
 

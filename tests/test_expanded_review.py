@@ -29,3 +29,31 @@ class ExpandedReviewTests(unittest.TestCase):
         row=grade(q,{"answer":"x","hits":[],"evidence":[],"latency_ms":2})
         self.assertEqual(metrics([row])["wrong_answers"],1)
         self.assertEqual(metrics([row])["abstention_accuracy"],0)
+
+
+class EvidenceBoxTests(unittest.TestCase):
+    def test_long_line_repair_uses_actual_geometry(self):
+        import pymupdf
+        from scripts.review_expanded_dev import repair_line_box, compact
+        text="Protective goggles actual quantity: 37"
+        with pymupdf.open() as pdf:
+            page=pdf.new_page(width=595,height=842)
+            page.insert_text((45,120),text,fontname="korea",fontsize=14)
+            box=pymupdf.Rect(45,100,550,127)
+            self.assertNotEqual(compact(page.get_text(clip=box)),compact(text))
+            repaired=repair_line_box(page,box,text)
+            self.assertIsNotNone(repaired)
+            self.assertEqual(compact(page.get_text(clip=repaired)),compact(text))
+            self.assertGreater(repaired.x1,box.x1)
+            self.assertEqual(repaired.y0,box.y0)
+            self.assertEqual(repaired.y1,box.y1)
+            self.assertIsNone(repair_line_box(page,box,text[:-1]+"9"))
+
+    def test_other_row_is_not_used(self):
+        import pymupdf
+        from scripts.review_expanded_dev import repair_line_box
+        text="Protective goggles actual quantity: 37"
+        with pymupdf.open() as pdf:
+            page=pdf.new_page(width=595,height=842)
+            page.insert_text((45,160),text,fontname="korea",fontsize=14)
+            self.assertIsNone(repair_line_box(page,pymupdf.Rect(45,100,550,127),text))
