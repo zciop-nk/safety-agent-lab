@@ -33,6 +33,7 @@ def main():
     import pymupdf
     import common
     import ocr
+    import ocr_spacing
     import reader
     import retrieval
     from query_fallback import retry_empty
@@ -60,6 +61,7 @@ def main():
     line_cache = {}
     rec_cache = {}
     extended_cache = {}
+    spacing_cache = {}
     def observe(hit, source):
         doc = docs.get(hit["document_id"])
         if doc is None or hit.get("sha256") != doc[1] or hit.get("processing_version") != frozen["profile"]:
@@ -112,6 +114,17 @@ def main():
             extended_cache[rec_key] = ocr.extended_recognition_views(images[key], source)
         return previous + extended_cache[rec_key]
 
+    def observe_spacing(hit, source):
+        observations = observe_extended(hit, source)
+        if not observations:
+            return []
+        bbox = (hit.get("metadata") or {}).get("bbox") if hit["content_type"] == "image" else None
+        key = (hit["document_id"], hit["page"], tuple(bbox or ()))
+        cache_key = (key, source)
+        if cache_key not in spacing_cache:
+            spacing_cache[cache_key] = ocr_spacing.reconstruct_views(images[key], source, observations)
+        return spacing_cache[cache_key]
+
     recorded = []
     search = retrieval.search
     def capture(*args, **kwargs):
@@ -140,7 +153,8 @@ def main():
         return retry_empty(search, args[0], args[1], hits, args[2], audit=search_audit)
     audit = []
     # Preserve all baseline successes, and only extend recognition on abstention.
-    improved_answer = reader.build_ocr_answer(baseline_answer, observe_extended)
+    extended_answer = reader.build_ocr_answer(baseline_answer, observe_extended)
+    improved_answer = reader.build_ocr_answer(extended_answer, observe_spacing)
     def audited_answer(question, hits, review=None):
         result = improved_answer(question, hits, review)
         if review is not None and ("ocr_retry" in review or review.get("ocr_retry_attempts")):
@@ -166,15 +180,15 @@ def main():
               "commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
               "reference": reference.name, "reference_sha256": digest(reference),
               "dataset_sha256": digest(DATASET), "profile": common.processing_version(),
-              "provider_calls": 0, "evaluation_scope": "DEV; replay original hits; empty-search fallback plus bounded extra row recognition",
+              "provider_calls": 0, "evaluation_scope": "DEV; empty-search fallback and bounded OCR; pixel-verified Latin spacing reconstruction",
               "baseline": bm, "candidate": cm, "improved_questions": improved,
               "regressions": regressions, "remaining_failures": [q for q in after if not after[q]["correct"]],
               "retrieval_regressions": retrieval_regressions, "fallback_searches": len(search_audit), "search_audit": search_audit,
-              "retry_audit": audit, "extended_observations": [{"document_id": key[0][0], "page": key[0][1], "source": key[1], "views": views} for key, views in extended_cache.items()], "recognition_observations": [{"document_id": key[0][0], "page": key[0][1], "source": key[1], "views": views} for key, views in rec_cache.items()], "line_observations": [{"document_id": key[0][0], "page": key[0][1], "source": key[1], "views": views} for key, views in line_cache.items()], "baseline_items": baseline, "candidate_items": candidate}
+              "retry_audit": audit, "spacing_observations": [{"document_id": key[0][0], "page": key[0][1], "source": key[1], "views": views} for key, views in spacing_cache.items()], "extended_observations": [{"document_id": key[0][0], "page": key[0][1], "source": key[1], "views": views} for key, views in extended_cache.items()], "recognition_observations": [{"document_id": key[0][0], "page": key[0][1], "source": key[1], "views": views} for key, views in rec_cache.items()], "line_observations": [{"document_id": key[0][0], "page": key[0][1], "source": key[1], "views": views} for key, views in line_cache.items()], "baseline_items": baseline, "candidate_items": candidate}
     out = RESULTS / f"query-v5-{stamp.strftime('%Y%m%dT%H%M%S%fZ')}.json"
     with out.open("x", encoding="utf-8") as handle:
         json.dump(report, handle, ensure_ascii=False, indent=2)
-    print(json.dumps({**{k: v for k, v in report.items() if k not in ("baseline_items", "candidate_items", "retry_audit", "line_observations", "recognition_observations", "search_audit", "extended_observations")}, "saved": str(out)}, ensure_ascii=True, indent=2))
+    print(json.dumps({**{k: v for k, v in report.items() if k not in ("baseline_items", "candidate_items", "retry_audit", "line_observations", "recognition_observations", "search_audit", "extended_observations", "spacing_observations")}, "saved": str(out)}, ensure_ascii=True, indent=2))
     return 0 if passed else 1
 
 
