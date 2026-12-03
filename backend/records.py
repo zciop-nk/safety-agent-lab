@@ -30,8 +30,6 @@ def compare(a, b):
                 if not a["conditions"].get(key) or a["conditions"].get(key) != b["conditions"].get(key)]
     if a["status"] != "success" or b["status"] != "success":
         mismatch.append("status")
-    if mismatch:
-        return {"comparable": False, "mismatch": mismatch, "counts": None, "items": []}
     left = {x["item_id"]: x for x in a["items"]}
     right = {x["item_id"]: x for x in b["items"]}
     rows = []
@@ -43,7 +41,10 @@ def compare(a, b):
                  "improved" if p == "fail" and q == "pass" else
                  "regressed" if p == "pass" and q == "fail" else
                  "stable_pass" if p == "pass" else "stable_fail")
-        counts[state] += 1
+        if mismatch:
+            state = None
+        else:
+            counts[state] += 1
         rows.append({"item_id": key, "group": (y or x).get("group", "미분류"), "state": state, "a": x, "b": y})
     metrics = []
     am, bm = a.get("metrics") or {}, b.get("metrics") or {}
@@ -56,6 +57,37 @@ def compare(a, b):
                 and x.get("definition") and x.get("definition") == y.get("definition")
                 and type(p) in (int, float) and type(q) in (int, float)
                 and math.isfinite(p) and math.isfinite(q)):
-                delta = q - p
+                if not mismatch:
+                    delta = q - p
         metrics.append({"name": key, "a": x, "b": y, "delta": delta})
-    return {"comparable": True, "mismatch": [], "counts": dict(counts), "items": rows, "metrics": metrics}
+    return {"comparable": not mismatch, "mismatch": mismatch, "counts": None if mismatch else dict(counts), "items": rows, "metrics": metrics}
+
+def overview(history, runs):
+    """Compare the actual adjacent merges; never substitute older measured runs."""
+    pulls = sorted(history.get("pulls", []), key=lambda p: (p["merged_at"], p["number"]), reverse=True)
+    current = pulls[0] if pulls else None
+    previous = pulls[1] if len(pulls) > 1 else None
+    def linked(merge):
+        return [r for r in runs if merge and r["commit_sha"] == merge.get("merge_commit_sha")]
+    a, b = linked(previous), linked(current)
+    def grouped(rows):
+        groups = {}
+        for r in rows:
+            key = (r.get("dataset_id") or r["conditions"].get("dataset_sha256") or "unknown",
+                   r["conditions"].get("mode") or "unknown")
+            groups.setdefault(key, []).append(r)
+        return groups
+    ag, bg = grouped(a), grouped(b)
+    pairs = []
+    for dataset, mode in sorted(ag.keys() | bg.keys()):
+        left, right = ag.get((dataset, mode), []), bg.get((dataset, mode), [])
+        x, y = (left[0] if len(left) == 1 else None), (right[0] if len(right) == 1 else None)
+        pairs.append({"dataset_id": dataset, "mode": mode, "a_ids": [r["run_id"] for r in left],
+                      "b_ids": [r["run_id"] for r in right], "a": x, "b": y,
+                      "result": compare(x,y) if x and y else None})
+    change = history.get("latest_change")
+    if not (change and previous and current and change.get("a") == previous["merge_commit_sha"]
+            and change.get("b") == current["merge_commit_sha"]):
+        change = None
+    return {"previous": previous, "current": current, "pairs": pairs,
+            "previous_runs": len(a), "current_runs": len(b), "change": change}

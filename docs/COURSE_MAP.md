@@ -21,3 +21,8 @@
 유형별 checkout: C:\dev\chapter15-types\practice\safety-agent-lab (55433).
 개인 checkout: C:\dev\safety-agent-lab (DB 55434 후보, 사용 여부 확인 필요).
 세 환경의 데이터 및 DB를 혼합하지 않는다. 수업의 synthetic/approved-real 및 OFFLINE/REAL_DATA/LIVE 승인 게이트 유지. 원본 준비는 별도 로컬에서 교안대로 수행하며 실제 경로 존재 여부는 아직 미확인.
+
+
+PART 1 재현 원본은 교안 R1 커밋 d89ea7c2545bdb5463927360ff0cb442541b2501로 고정. [로컬 자료 준비](../course/README.md).
+
+수업 원본 선별 파일은 engine/chapter15에 추적하며 .course에 실행 복사본을 만든다. 원본 코드와 자체 UI/백엔드는 분리한다.

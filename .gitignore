@@ -9,3 +9,12 @@ dist/
 data/
 *.log
 .pytest_cache/
+
+# Local read-only course checkouts, databases, generated fixtures and credentials
+/.course/
+
+/engine/chapter15/.lab/
+/engine/chapter15/data/
+/engine/chapter15/.env
+/engine/chapter15/.venv/
+/engine/chapter15/approvals/real-data.json
