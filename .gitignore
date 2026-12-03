@@ -14,3 +14,5 @@ data/
 /.course/
 /.lab/
 /approvals/real-data.json
+
+/.venv-embedding/
