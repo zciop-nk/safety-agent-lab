@@ -41,3 +41,21 @@ class WorkspaceAPITests(unittest.TestCase):
             response=self.client.post("/api/ask",json={"question":"test","category":"management"})
             self.assertEqual(response.status_code,503)
             self.assertNotIn("private",response.text)
+
+
+class RetryEvidenceTests(unittest.TestCase):
+    def test_derived_text_not_labeled_direct_observation(self):
+        review = {"ocr_retry":{"original_line":"Z: 부품 (Socke t)","observed_line":"Z: 부품 (Socket)",
+            "support":[{"observed_line":"Z: 부품 (Socket)","reconstruction":{"method":"latin_glyph_spacing"}}]}}
+        result = w.retry_evidence(review)
+        self.assertEqual(result["reconstructed_line"],"Z: 부품 (Socket)")
+        self.assertEqual(result["original_ocr_line"],"Z: 부품 (Socke t)")
+        self.assertNotIn("observed_line",result)
+
+    def test_direct_observation(self):
+        review = {"ocr_retry":{"original_line":"Z: 부품 (Socke t)","observed_line":"Z: 부품 (Socket)",
+            "support":[{"observed_line":"Z: 부품 (Socket)"}]}}
+        self.assertEqual(w.retry_evidence(review)["observed_line"],"Z: 부품 (Socket)")
+
+    def test_no_retry(self):
+        self.assertEqual(w.retry_evidence({}),{})

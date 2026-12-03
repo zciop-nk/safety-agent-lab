@@ -54,5 +54,8 @@ PR #5 PASS 기록을 기준으로 `./.venv/Scripts/python.exe scripts/evaluate_o
 ## Recognition-only OCR 후보 평가
 PR #6 PASS 기록을 기준으로 `./.venv/Scripts/python.exe scripts/evaluate_ocr_v4.py` 실행. 혼합 언어 행의 OCR 검출 박스를 사용하되 검출 재실행 없이 문자 인식만 적용, 이전 모델과 합의/검증 규칙 유지. 순차 실험 전용이며 서비스 연결하지 않음. 기존 모델 캐시 사용, 추가 모델 설치 없음. data/results/ocr-v4-*.json에 관측 및 결과 저장.
 
+## 한국어 질문 정규화 후보 평가
+PR #7 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_query_v5.py`. 원 검색 결과가 없을 때만 기존 Reader 조사 제거 규칙으로 1회 재검색. 원 질문으로 답변 검증, 기존 OCR 스택 동일, DB 재적재 없음. data/results/query-v5-*.json에 비교 및 재검색 기록 저장. 순차 DEV 평가 전용.
+
 ## 사용자 워크스페이스 후보
-`& .\scripts\start_user_workspace.ps1` (루트 DB 55434 및 8개 합성 PDF advanced 적재 필요), 별도 터미널 `cd frontend; npm ci; npm run dev`. 명시적 opt-in일 때만 로컬 합성 엔진 연결. PR #7 검증 Reader/OCR 경로 적용, PR #8 검색 후보는 아직 미포함. 검색 분야 직접 선택, 실제 API 답변 및 원문 PDF 열람, 탭 내 확인 기록, 반응형/다크모드. 관리 콘솔 분리 유지. 이미지 원본 별도 ZIP [경로와 해시](frontend/public/assets/safety/README.md). 영역 하이라이트와 독립 평가, 브라우저 실검증은 후속. 외부 서비스·유료 호출 없음.
+`& .\scripts\start_user_workspace.ps1` (루트 DB 55434 및 8개 합성 PDF advanced 적재 필요), 별도 터미널 `cd frontend; npm ci; npm run dev`. 명시적 opt-in일 때만 로컬 합성 엔진 연결. PR #8의 DEV 29/30 검증 경로(빈 검색 재검색, 추가 인식, 간격 구조 복원) 포함. 검색 분야 직접 선택, 실제 API 답변 및 원문 PDF 열람, 기존 판독/추가 판독/복원 구분, 탭 내 확인 기록, 반응형/다크모드. 관리 콘솔 분리 유지. 이미지 원본 별도 ZIP [경로와 해시](frontend/public/assets/safety/README.md). 실제 API 및 브라우저 검증 전, 영역 하이라이트와 독립 평가 후속. 외부 서비스·유료 호출 없음.
