@@ -68,3 +68,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## 확장 DEV 검색 비교
 `./.venv/Scripts/python.exe scripts/compare_expanded_hash.py` — 저장된 120문항 기준선과 동일 청크/Reader를 사용해 기존 hash-v1 및 한국어 글자 bigram hash-ko-v1 비교. 정답·검색 순위 재현, 검색 개선/정답 개선 구분. 신규 모델 없음, 기존 DB 변경 없음. 기준선 파일 및 해시 고정. 두 번째 실행의 warm OCR 캐시로 응답 속도는 공정하게 비교할 수 없음.
+
+## Hybrid DEV 후보
+`./.venv/Scripts/python.exe scripts/compare_expanded_hybrid.py` — hash-ko 단독 실패 이후 hash-v1/hash-ko-v1/BM25 각 top10, RRF k=60, 최종 top5 비교. 기존 120문항 기준선 재현 필수. `./.venv/Scripts/python.exe scripts/diagnose_expanded_dev.py`는 기존 결과의 실제 청크/보류 로그를 출력. 기존 DB·모델 설치·유료 호출 없음. 신규 실측 전.
