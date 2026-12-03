@@ -28,3 +28,13 @@ http://127.0.0.1:5173 에서 확인. 외부 공개 금지. 테스트: 루트에�
 [수업 대응표](docs/COURSE_MAP.md) · [기술/출처](docs/REFERENCES.md) · [설계](docs/ARCHITECTURE.md) · [진행 현황](docs/PROGRESS.md)
 
 교수님 원본은 별도 로컬 checkout에서만 사용. 승인되지 않은 실제 문서 및 유료 모델 호출, 타 팀 코드 복제는 하지 않습니다.
+
+## 개인 관리자 화면
+사용자 화면은 /, 관리 화면은 /admin 에 분리. 관리자 API는 SAFETY_ADMIN_TOKEN (32자 이상)을 서버 환경에 설정하기 전에는 503, 인증 불일치 시 401을 반환합니다. 키는 Git에 저장하지 않습니다. 브라우저 메모리에서만 사용하며 새로고침 시 재로그인합니다. 로컬 전용이며 공개 배포용 인증은 아닙니다.
+```powershell
+# 백엔드 시작 전 같은 터미널에서 실행 (키는 본인만 보관)
+$env:SAFETY_ADMIN_TOKEN = ([guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N'))
+$env:SAFETY_ADMIN_TOKEN
+.\.venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8002
+```
+http://127.0.0.1:5173/admin 에서 키로 로그인. 공개 서비스 메뉴에는 관리 링크 없음. 합성 데이터의 출처와 실행 모드는 기록에서 유지하며 사용자 화면에 실습용 장식 문구를 노출하지 않습니다.
