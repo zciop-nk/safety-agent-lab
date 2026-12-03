@@ -56,3 +56,6 @@ PR #6 PASS 기록을 기준으로 `./.venv/Scripts/python.exe scripts/evaluate_o
 
 ## 한국어 질문 정규화 후보 평가
 PR #7 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_query_v5.py`. 원 검색 결과가 없을 때만 기존 Reader 조사 제거 규칙으로 1회 재검색. 원 질문으로 답변 검증, 기존 OCR 스택 동일, DB 재적재 없음. data/results/query-v5-*.json에 비교 및 재검색 기록 저장. 순차 DEV 평가 전용.
+
+## 래스터 차트 후보 및 확장 계획
+PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.py`. 원래 검색 결과 유지, 두 해상도에서 단일 계열 막대 차트 축 숫자·라벨·기하값 합의 시만 파생 근거 반환. 결과 data/results/chart-v6-*.json. DEV 30/30 목표, 미측정. [240문항 확장 계획](docs/RAG_ROADMAP_V2.md). 기존 DB 재적재 및 신규 모델 없음.
