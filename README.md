@@ -77,3 +77,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## 명시적 계산 후보
 `./.venv/Scripts/python.exe scripts/compare_expanded_calculation.py` — 구조화 후보 PASS 결과 재생, 두 페이지의 원문 수치·동일 단위·명시된 연산을 확인하고 합/차만 계산. 기존 답변 보존, 두 근거 페이지 제출. 암묵적 추론·복합 단위·현장 판단은 지원하지 않음. PDF 재추출/OCR 전체 실행/유료 호출 없음.
+
+## 실제 다국어 임베딩 후보 (설치 승인 대기)
+모델: [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small), MIT, 384차원, query/passage 접두사 사용, safetensors 가중치 약 471 MB. 별도 Python 3.12 CPU 환경 및 로컬 모델 스냅샷 경로를 명시해야 실행 가능. 전체 저장소(다른 형식 포함)를 내려받지 않는다. 모델/패키지 설치는 사용자 승인 후 별도 절차로 진행. 평가 worker는 local_files_only, trust_remote_code=False, use_safetensors=True, HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1. 입력 질문과 추출 청크만 전달. 모델 파일 SHA, 패키지 버전, 랭킹 보존. 실행 `./.venv/Scripts/python.exe scripts/compare_expanded_semantic.py --python <별도 Python 경로> --model-path <로컬 모델 경로>`. Hybrid 재현, E5 단독 및 Hybrid+E5 RRF 비교. 필요한 페이지 손실 또는 이전 답변 근거 청크 손실 시 기각. 검색 실험일 뿐 실제 정답률/응답 속도 검증은 후속. 설치·다운로드·실측 아직 없음.
