@@ -1,0 +1,2604 @@
+{
+  "dataset_id": "expanded-dev-v1",
+  "split": "dev",
+  "notice": "Fictional training data; not legal standards or authorization.",
+  "documents": [
+    {
+      "document_id": "M01",
+      "category": "equipment",
+      "pdf_type": "text",
+      "language": "en",
+      "title": "Harness inspection record",
+      "lines": [
+        {
+          "id": "field",
+          "text": "Harness inspection interval: 13 days"
+        }
+      ]
+    },
+    {
+      "document_id": "M02",
+      "category": "management",
+      "pdf_type": "text",
+      "language": "ko",
+      "title": "훈련 기록",
+      "lines": [
+        {
+          "id": "field",
+          "text": "교육 기록 보존 기간: 47일"
+        }
+      ]
+    },
+    {
+      "document_id": "M03",
+      "category": "fall",
+      "pdf_type": "text",
+      "language": "mixed",
+      "title": "작업발판 / Platform",
+      "lines": [
+        {
+          "id": "field",
+          "text": "Platform maximum test load: 173 kg"
+        }
+      ]
+    },
+    {
+      "document_id": "M04",
+      "category": "accidents",
+      "pdf_type": "text",
+      "language": "en",
+      "title": "Training incident log",
+      "lines": [
+        {
+          "id": "field",
+          "text": "Near miss reports in October: 17"
+        }
+      ]
+    },
+    {
+      "document_id": "M05",
+      "category": "management",
+      "pdf_type": "text",
+      "language": "ko",
+      "title": "모의 작업 기록",
+      "lines": [
+        {
+          "id": "field",
+          "text": "개선 조치 제출 예정일: 2027-02-17"
+        }
+      ]
+    },
+    {
+      "document_id": "M06",
+      "category": "equipment",
+      "pdf_type": "text",
+      "language": "mixed",
+      "title": "보호구 수량 / PPE inventory",
+      "lines": [
+        {
+          "id": "field",
+          "text": "Protective goggles actual quantity: 37"
+        }
+      ]
+    },
+    {
+      "document_id": "T01",
+      "category": "management",
+      "pdf_type": "text",
+      "language": "ko",
+      "title": "모의 교육 일정",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "교육 식별번호: EDU-827"
+        },
+        {
+          "id": "f2",
+          "text": "교육 종료일: 2027-03-08"
+        }
+      ]
+    },
+    {
+      "document_id": "T02",
+      "category": "equipment",
+      "pdf_type": "text",
+      "language": "en",
+      "title": "Mock equipment register",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "Motor batch code: MX-74"
+        },
+        {
+          "id": "f2",
+          "text": "Inspection owner: Team Indigo"
+        }
+      ]
+    },
+    {
+      "document_id": "T03",
+      "category": "fall",
+      "pdf_type": "text",
+      "language": "ko",
+      "title": "모의 발판 기록",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "발판 시험 높이: 137 cm"
+        },
+        {
+          "id": "f2",
+          "text": "점검 제외 수량: 3개"
+        }
+      ]
+    },
+    {
+      "document_id": "T04",
+      "category": "accidents",
+      "pdf_type": "text",
+      "language": "en",
+      "title": "Fictional reporting log",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "Closed reports: 21"
+        },
+        {
+          "id": "f2",
+          "text": "Pending reports: 4"
+        }
+      ]
+    },
+    {
+      "document_id": "T05",
+      "category": "management",
+      "pdf_type": "text",
+      "language": "mixed",
+      "title": "모의 문서 보관 / Archive",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "Archive location: R-18"
+        },
+        {
+          "id": "f2",
+          "text": "문서 개정번호: REV-06"
+        }
+      ]
+    },
+    {
+      "document_id": "B01",
+      "category": "equipment",
+      "pdf_type": "table",
+      "language": "en",
+      "title": "Mock inventory",
+      "header": [
+        "Item",
+        "Required",
+        "Actual"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Helmet",
+            "42",
+            "39"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Gloves",
+            "63",
+            "58"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Boots",
+            "27",
+            "25"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "B02",
+      "category": "management",
+      "pdf_type": "table",
+      "language": "ko",
+      "title": "모의 교육 현황",
+      "header": [
+        "구역",
+        "예정",
+        "완료"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "동관",
+            "18",
+            "14"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "서관",
+            "23",
+            "19"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "남관",
+            "12",
+            "11"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "B03",
+      "category": "fall",
+      "pdf_type": "table",
+      "language": "mixed",
+      "title": "모의 발판 검사 / Platform",
+      "header": [
+        "Group",
+        "Height (cm)",
+        "Cycle (days)"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "K1",
+            "143",
+            "11"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "K2",
+            "126",
+            "16"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "K3",
+            "159",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "B04",
+      "category": "accidents",
+      "pdf_type": "table",
+      "language": "ko",
+      "title": "모의 사고 집계",
+      "header": [
+        "구역",
+        "사고",
+        "아차사고"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "북동",
+            "3",
+            "12"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "중앙",
+            "7",
+            "19"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "외곽",
+            "2",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "B05",
+      "category": "equipment",
+      "pdf_type": "table",
+      "language": "en",
+      "title": "Mock tool audit",
+      "header": [
+        "Tool",
+        "Pass",
+        "Pending"
+      ],
+      "rows": [
+        {
+          "id": "r1",
+          "cells": [
+            "Clamp",
+            "32",
+            "5"
+          ]
+        },
+        {
+          "id": "r2",
+          "cells": [
+            "Gauge",
+            "18",
+            "2"
+          ]
+        },
+        {
+          "id": "r3",
+          "cells": [
+            "Valve",
+            "26",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "document_id": "C01",
+      "category": "accidents",
+      "pdf_type": "chart",
+      "language": "ko",
+      "title": "월별 모의 사고 (건)",
+      "raster": false,
+      "labels": [
+        "4월",
+        "5월",
+        "6월"
+      ],
+      "values": [
+        7,
+        12,
+        3
+      ],
+      "ticks": [
+        0,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "document_id": "C02",
+      "category": "management",
+      "pdf_type": "chart",
+      "language": "ko",
+      "title": "분기별 모의 점검 (건)",
+      "raster": true,
+      "labels": [
+        "1분기",
+        "2분기",
+        "3분기"
+      ],
+      "values": [
+        8,
+        13,
+        6
+      ],
+      "ticks": [
+        0,
+        5,
+        10,
+        15
+      ]
+    },
+    {
+      "document_id": "C03",
+      "category": "accidents",
+      "pdf_type": "chart",
+      "language": "en",
+      "title": "Mock incident counts (count)",
+      "raster": false,
+      "labels": [
+        "Jul",
+        "Aug",
+        "Sep"
+      ],
+      "values": [
+        14,
+        5,
+        11
+      ],
+      "ticks": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "document_id": "C04",
+      "category": "fall",
+      "pdf_type": "chart",
+      "language": "ko",
+      "title": "월별 모의 위험 신고 (건)",
+      "raster": true,
+      "labels": [
+        "7월",
+        "8월",
+        "9월"
+      ],
+      "values": [
+        5,
+        16,
+        9
+      ],
+      "ticks": [
+        0,
+        5,
+        10,
+        15,
+        20
+      ]
+    },
+    {
+      "document_id": "C05",
+      "category": "equipment",
+      "pdf_type": "chart",
+      "language": "mixed",
+      "title": "월별 모의 검사 (건)",
+      "raster": true,
+      "labels": [
+        "1월",
+        "2월",
+        "3월"
+      ],
+      "values": [
+        22,
+        17,
+        29
+      ],
+      "ticks": [
+        0,
+        10,
+        20,
+        30
+      ]
+    },
+    {
+      "document_id": "O01",
+      "category": "management",
+      "pdf_type": "scanned",
+      "language": "ko",
+      "title": "모의 스캔 점검표",
+      "dpi": 300,
+      "rotation": 0,
+      "lines": [
+        {
+          "id": "f0",
+          "text": "문서번호: SC-842"
+        },
+        {
+          "id": "f1",
+          "text": "구역: K-12"
+        },
+        {
+          "id": "f2",
+          "text": "완료: 19건"
+        },
+        {
+          "id": "f3",
+          "text": "미완료: 4건"
+        }
+      ]
+    },
+    {
+      "document_id": "O02",
+      "category": "equipment",
+      "pdf_type": "image",
+      "language": "mixed",
+      "title": "모의 장비 라벨",
+      "dpi": 300,
+      "rotation": 0,
+      "lines": [
+        {
+          "id": "f0",
+          "text": "A: 연결부 (Coupling)"
+        },
+        {
+          "id": "f1",
+          "text": "B: 표시부 (Indicator)"
+        },
+        {
+          "id": "f2",
+          "text": "C: 손잡이 (Handle)"
+        },
+        {
+          "id": "f3",
+          "text": "D: 덮개 (Cover)"
+        }
+      ]
+    },
+    {
+      "document_id": "O03",
+      "category": "management",
+      "pdf_type": "scanned",
+      "language": "en",
+      "title": "Mock scan report",
+      "dpi": 150,
+      "rotation": 0,
+      "lines": [
+        {
+          "id": "f0",
+          "text": "Record code: RP-931"
+        },
+        {
+          "id": "f1",
+          "text": "Review due date: 2027-04-21"
+        },
+        {
+          "id": "f2",
+          "text": "Owner: Team Cedar"
+        },
+        {
+          "id": "f3",
+          "text": "Pending items: 7"
+        }
+      ]
+    },
+    {
+      "document_id": "O04",
+      "category": "fall",
+      "pdf_type": "scanned",
+      "language": "ko",
+      "title": "모의 회전 스캔",
+      "dpi": 220,
+      "rotation": 90,
+      "lines": [
+        {
+          "id": "f0",
+          "text": "발판 코드: PF-59"
+        },
+        {
+          "id": "f1",
+          "text": "구역: R-07"
+        },
+        {
+          "id": "f2",
+          "text": "점검 완료: 15건"
+        },
+        {
+          "id": "f3",
+          "text": "점검 예정일: 2027-05-09"
+        }
+      ]
+    },
+    {
+      "document_id": "O05",
+      "category": "accidents",
+      "pdf_type": "scanned",
+      "language": "mixed",
+      "title": "모의 저해상도 사고 기록",
+      "dpi": 96,
+      "rotation": 0,
+      "lines": [
+        {
+          "id": "f0",
+          "text": "Record ID: AC-581"
+        },
+        {
+          "id": "f1",
+          "text": "사고 건수: 8건"
+        },
+        {
+          "id": "f2",
+          "text": "Near miss: 16"
+        },
+        {
+          "id": "f3",
+          "text": "기록일: 2027-01-23"
+        }
+      ]
+    },
+    {
+      "document_id": "X01",
+      "category": "equipment",
+      "pdf_type": "mixed",
+      "language": "ko",
+      "title": "모의 장비 수량 비교",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "대여 수량: 6개"
+        },
+        {
+          "id": "f2",
+          "text": "창고 재고: 24개"
+        }
+      ],
+      "separate_pages": true
+    },
+    {
+      "document_id": "X02",
+      "category": "management",
+      "pdf_type": "mixed",
+      "language": "ko",
+      "title": "모의 교육 계획",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "예정 인원: 34명"
+        },
+        {
+          "id": "f2",
+          "text": "완료 인원: 26명"
+        }
+      ],
+      "separate_pages": true
+    },
+    {
+      "document_id": "X03",
+      "category": "accidents",
+      "pdf_type": "mixed",
+      "language": "en",
+      "title": "Mock two-period log",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "Week one reports: 12"
+        },
+        {
+          "id": "f2",
+          "text": "Week two reports: 19"
+        }
+      ],
+      "separate_pages": true
+    },
+    {
+      "document_id": "X04",
+      "category": "fall",
+      "pdf_type": "mixed",
+      "language": "mixed",
+      "title": "모의 위험 점검 요약",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "Zone J observations: 14"
+        },
+        {
+          "id": "f2",
+          "text": "Zone K observations: 9"
+        }
+      ],
+      "separate_pages": true
+    },
+    {
+      "document_id": "X05",
+      "category": "equipment",
+      "pdf_type": "mixed",
+      "language": "en",
+      "title": "Mock parts reconciliation",
+      "lines": [
+        {
+          "id": "f1",
+          "text": "Received clamps: 45"
+        },
+        {
+          "id": "f2",
+          "text": "Returned clamps: 11"
+        }
+      ],
+      "separate_pages": true
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "XD001",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "en",
+      "question": "What is the harness inspection interval?",
+      "answerable": true,
+      "expected_answer": "13 days",
+      "expected_evidence": [
+        {
+          "document_id": "M01",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "exact"
+    },
+    {
+      "question_id": "XD002",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "ko",
+      "question": "안전대 검사 간격은 얼마인가요?",
+      "answerable": true,
+      "expected_answer": "13 days",
+      "expected_evidence": [
+        {
+          "document_id": "M01",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "cross_language"
+    },
+    {
+      "question_id": "XD003",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "Harness 점검 주기는?",
+      "answerable": true,
+      "expected_answer": "13 days",
+      "expected_evidence": [
+        {
+          "document_id": "M01",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "code_switch"
+    },
+    {
+      "question_id": "XD004",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "ko",
+      "question": "추락 방지용 안전대를 며칠마다 확인하나요?",
+      "answerable": true,
+      "expected_answer": "13 days",
+      "expected_evidence": [
+        {
+          "document_id": "M01",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "paraphrase"
+    },
+    {
+      "question_id": "XD005",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "ko",
+      "question": "안전대 검샤 주기 알려줘",
+      "answerable": true,
+      "expected_answer": "13 days",
+      "expected_evidence": [
+        {
+          "document_id": "M01",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "typo_or_variant"
+    },
+    {
+      "question_id": "XD006",
+      "group": "multilingual",
+      "category": "management",
+      "language": "ko",
+      "question": "교육 기록 보존 기간은?",
+      "answerable": true,
+      "expected_answer": "47일",
+      "expected_evidence": [
+        {
+          "document_id": "M02",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "exact"
+    },
+    {
+      "question_id": "XD007",
+      "group": "multilingual",
+      "category": "management",
+      "language": "en",
+      "question": "How long are training records retained?",
+      "answerable": true,
+      "expected_answer": "47일",
+      "expected_evidence": [
+        {
+          "document_id": "M02",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "cross_language"
+    },
+    {
+      "question_id": "XD008",
+      "group": "multilingual",
+      "category": "management",
+      "language": "mixed",
+      "question": "교육 record retention 기간은?",
+      "answerable": true,
+      "expected_answer": "47일",
+      "expected_evidence": [
+        {
+          "document_id": "M02",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "code_switch"
+    },
+    {
+      "question_id": "XD009",
+      "group": "multilingual",
+      "category": "management",
+      "language": "ko",
+      "question": "교육 자료를 며칠간 남겨 두나요?",
+      "answerable": true,
+      "expected_answer": "47일",
+      "expected_evidence": [
+        {
+          "document_id": "M02",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "paraphrase"
+    },
+    {
+      "question_id": "XD010",
+      "group": "multilingual",
+      "category": "management",
+      "language": "ko",
+      "question": "교육 기록 보존 기긴은?",
+      "answerable": true,
+      "expected_answer": "47일",
+      "expected_evidence": [
+        {
+          "document_id": "M02",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "typo_or_variant"
+    },
+    {
+      "question_id": "XD011",
+      "group": "multilingual",
+      "category": "fall",
+      "language": "en",
+      "question": "What is the maximum test load of the platform?",
+      "answerable": true,
+      "expected_answer": "173 kg",
+      "expected_evidence": [
+        {
+          "document_id": "M03",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "exact"
+    },
+    {
+      "question_id": "XD012",
+      "group": "multilingual",
+      "category": "fall",
+      "language": "ko",
+      "question": "작업발판 시험 하중 상한은?",
+      "answerable": true,
+      "expected_answer": "173 kg",
+      "expected_evidence": [
+        {
+          "document_id": "M03",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "cross_language"
+    },
+    {
+      "question_id": "XD013",
+      "group": "multilingual",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Platform 최대 시험 load는?",
+      "answerable": true,
+      "expected_answer": "173 kg",
+      "expected_evidence": [
+        {
+          "document_id": "M03",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "code_switch"
+    },
+    {
+      "question_id": "XD014",
+      "group": "multilingual",
+      "category": "fall",
+      "language": "ko",
+      "question": "실험용 발판에 표시된 최대 시험 무게는?",
+      "answerable": true,
+      "expected_answer": "173 kg",
+      "expected_evidence": [
+        {
+          "document_id": "M03",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "paraphrase"
+    },
+    {
+      "question_id": "XD015",
+      "group": "multilingual",
+      "category": "fall",
+      "language": "ko",
+      "question": "작업발판 시험 하중 상한 알려줘",
+      "answerable": true,
+      "expected_answer": "173 kg",
+      "expected_evidence": [
+        {
+          "document_id": "M03",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "typo_or_variant"
+    },
+    {
+      "question_id": "XD016",
+      "group": "multilingual",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many near miss reports in October?",
+      "answerable": true,
+      "expected_answer": "17",
+      "expected_evidence": [
+        {
+          "document_id": "M04",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "exact"
+    },
+    {
+      "question_id": "XD017",
+      "group": "multilingual",
+      "category": "accidents",
+      "language": "ko",
+      "question": "10월 아차사고 보고 건수는?",
+      "answerable": true,
+      "expected_answer": "17",
+      "expected_evidence": [
+        {
+          "document_id": "M04",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "cross_language"
+    },
+    {
+      "question_id": "XD018",
+      "group": "multilingual",
+      "category": "accidents",
+      "language": "mixed",
+      "question": "October near miss 보고 수량은?",
+      "answerable": true,
+      "expected_answer": "17",
+      "expected_evidence": [
+        {
+          "document_id": "M04",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "code_switch"
+    },
+    {
+      "question_id": "XD019",
+      "group": "multilingual",
+      "category": "accidents",
+      "language": "ko",
+      "question": "10월 사고 직전 상황 신고는 몇 건인가요?",
+      "answerable": true,
+      "expected_answer": "17",
+      "expected_evidence": [
+        {
+          "document_id": "M04",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "paraphrase"
+    },
+    {
+      "question_id": "XD020",
+      "group": "multilingual",
+      "category": "accidents",
+      "language": "ko",
+      "question": "10월 아차사고 보구 건수는?",
+      "answerable": true,
+      "expected_answer": "17",
+      "expected_evidence": [
+        {
+          "document_id": "M04",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "typo_or_variant"
+    },
+    {
+      "question_id": "XD021",
+      "group": "multilingual",
+      "category": "management",
+      "language": "ko",
+      "question": "개선 조치 제출 예정일은?",
+      "answerable": true,
+      "expected_answer": "2027-02-17",
+      "expected_evidence": [
+        {
+          "document_id": "M05",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "exact"
+    },
+    {
+      "question_id": "XD022",
+      "group": "multilingual",
+      "category": "management",
+      "language": "en",
+      "question": "When is the corrective action submission due?",
+      "answerable": true,
+      "expected_answer": "2027-02-17",
+      "expected_evidence": [
+        {
+          "document_id": "M05",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "cross_language"
+    },
+    {
+      "question_id": "XD023",
+      "group": "multilingual",
+      "category": "management",
+      "language": "mixed",
+      "question": "개선 action 제출 due date는?",
+      "answerable": true,
+      "expected_answer": "2027-02-17",
+      "expected_evidence": [
+        {
+          "document_id": "M05",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "code_switch"
+    },
+    {
+      "question_id": "XD024",
+      "group": "multilingual",
+      "category": "management",
+      "language": "ko",
+      "question": "시정 조치 결과를 제출하기로 한 날은?",
+      "answerable": true,
+      "expected_answer": "2027-02-17",
+      "expected_evidence": [
+        {
+          "document_id": "M05",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "paraphrase"
+    },
+    {
+      "question_id": "XD025",
+      "group": "multilingual",
+      "category": "management",
+      "language": "ko",
+      "question": "개선 조치 제출 예정닐은?",
+      "answerable": true,
+      "expected_answer": "2027-02-17",
+      "expected_evidence": [
+        {
+          "document_id": "M05",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "typo_or_variant"
+    },
+    {
+      "question_id": "XD026",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "en",
+      "question": "What is the actual quantity of protective goggles?",
+      "answerable": true,
+      "expected_answer": "37",
+      "expected_evidence": [
+        {
+          "document_id": "M06",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "exact"
+    },
+    {
+      "question_id": "XD027",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "ko",
+      "question": "보안경 실제 수량은?",
+      "answerable": true,
+      "expected_answer": "37",
+      "expected_evidence": [
+        {
+          "document_id": "M06",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "cross_language"
+    },
+    {
+      "question_id": "XD028",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "Goggles 실제 quantity는?",
+      "answerable": true,
+      "expected_answer": "37",
+      "expected_evidence": [
+        {
+          "document_id": "M06",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "code_switch"
+    },
+    {
+      "question_id": "XD029",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "ko",
+      "question": "눈 보호용 장비가 실물로 몇 개 있나요?",
+      "answerable": true,
+      "expected_answer": "37",
+      "expected_evidence": [
+        {
+          "document_id": "M06",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "paraphrase"
+    },
+    {
+      "question_id": "XD030",
+      "group": "multilingual",
+      "category": "equipment",
+      "language": "ko",
+      "question": "보안경 실재 수량은?",
+      "answerable": true,
+      "expected_answer": "37",
+      "expected_evidence": [
+        {
+          "document_id": "M06",
+          "element_id": "field"
+        }
+      ],
+      "challenge": "typo_or_variant"
+    },
+    {
+      "question_id": "XD031",
+      "group": "text",
+      "category": "management",
+      "language": "ko",
+      "question": "교육 식별번호는?",
+      "answerable": true,
+      "expected_answer": "EDU-827",
+      "expected_evidence": [
+        {
+          "document_id": "T01",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD032",
+      "group": "text",
+      "category": "management",
+      "language": "ko",
+      "question": "교육 종료일은?",
+      "answerable": true,
+      "expected_answer": "2027-03-08",
+      "expected_evidence": [
+        {
+          "document_id": "T01",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD033",
+      "group": "text",
+      "category": "equipment",
+      "language": "en",
+      "question": "What is the motor batch code?",
+      "answerable": true,
+      "expected_answer": "MX-74",
+      "expected_evidence": [
+        {
+          "document_id": "T02",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD034",
+      "group": "text",
+      "category": "equipment",
+      "language": "en",
+      "question": "Who is the inspection owner?",
+      "answerable": true,
+      "expected_answer": "Team Indigo",
+      "expected_evidence": [
+        {
+          "document_id": "T02",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD035",
+      "group": "text",
+      "category": "fall",
+      "language": "ko",
+      "question": "발판 시험 높이는?",
+      "answerable": true,
+      "expected_answer": "137 cm",
+      "expected_evidence": [
+        {
+          "document_id": "T03",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD036",
+      "group": "text",
+      "category": "fall",
+      "language": "ko",
+      "question": "점검 제외 수량은?",
+      "answerable": true,
+      "expected_answer": "3개",
+      "expected_evidence": [
+        {
+          "document_id": "T03",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD037",
+      "group": "text",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many closed reports?",
+      "answerable": true,
+      "expected_answer": "21",
+      "expected_evidence": [
+        {
+          "document_id": "T04",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD038",
+      "group": "text",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many pending reports?",
+      "answerable": true,
+      "expected_answer": "4",
+      "expected_evidence": [
+        {
+          "document_id": "T04",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD039",
+      "group": "text",
+      "category": "management",
+      "language": "mixed",
+      "question": "Archive location은?",
+      "answerable": true,
+      "expected_answer": "R-18",
+      "expected_evidence": [
+        {
+          "document_id": "T05",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD040",
+      "group": "text",
+      "category": "management",
+      "language": "mixed",
+      "question": "문서 개정번호는?",
+      "answerable": true,
+      "expected_answer": "REV-06",
+      "expected_evidence": [
+        {
+          "document_id": "T05",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct"
+    },
+    {
+      "question_id": "XD041",
+      "group": "table",
+      "category": "equipment",
+      "language": "en",
+      "question": "What is the Actual quantity of Helmet?",
+      "answerable": true,
+      "expected_answer": "39",
+      "expected_evidence": [
+        {
+          "document_id": "B01",
+          "element_id": "r1c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD042",
+      "group": "table",
+      "category": "equipment",
+      "language": "en",
+      "question": "What is the Required quantity of Gloves?",
+      "answerable": true,
+      "expected_answer": "63",
+      "expected_evidence": [
+        {
+          "document_id": "B01",
+          "element_id": "r2c1"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD043",
+      "group": "table",
+      "category": "equipment",
+      "language": "en",
+      "question": "What is the Actual quantity of Boots?",
+      "answerable": true,
+      "expected_answer": "25",
+      "expected_evidence": [
+        {
+          "document_id": "B01",
+          "element_id": "r3c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD044",
+      "group": "table",
+      "category": "management",
+      "language": "ko",
+      "question": "동관 완료 수량은?",
+      "answerable": true,
+      "expected_answer": "14",
+      "expected_evidence": [
+        {
+          "document_id": "B02",
+          "element_id": "r1c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD045",
+      "group": "table",
+      "category": "management",
+      "language": "ko",
+      "question": "서관 예정 수량은?",
+      "answerable": true,
+      "expected_answer": "23",
+      "expected_evidence": [
+        {
+          "document_id": "B02",
+          "element_id": "r2c1"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD046",
+      "group": "table",
+      "category": "management",
+      "language": "ko",
+      "question": "남관 완료 수량은?",
+      "answerable": true,
+      "expected_answer": "11",
+      "expected_evidence": [
+        {
+          "document_id": "B02",
+          "element_id": "r3c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD047",
+      "group": "table",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Group K1 Height는?",
+      "answerable": true,
+      "expected_answer": "143",
+      "expected_evidence": [
+        {
+          "document_id": "B03",
+          "element_id": "r1c1"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD048",
+      "group": "table",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Group K2 Cycle은?",
+      "answerable": true,
+      "expected_answer": "16",
+      "expected_evidence": [
+        {
+          "document_id": "B03",
+          "element_id": "r2c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD049",
+      "group": "table",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Group K3 Height는?",
+      "answerable": true,
+      "expected_answer": "159",
+      "expected_evidence": [
+        {
+          "document_id": "B03",
+          "element_id": "r3c1"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD050",
+      "group": "table",
+      "category": "accidents",
+      "language": "ko",
+      "question": "북동 아차사고 건수는?",
+      "answerable": true,
+      "expected_answer": "12",
+      "expected_evidence": [
+        {
+          "document_id": "B04",
+          "element_id": "r1c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD051",
+      "group": "table",
+      "category": "accidents",
+      "language": "ko",
+      "question": "중앙 사고 건수는?",
+      "answerable": true,
+      "expected_answer": "7",
+      "expected_evidence": [
+        {
+          "document_id": "B04",
+          "element_id": "r2c1"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD052",
+      "group": "table",
+      "category": "accidents",
+      "language": "ko",
+      "question": "외곽 아차사고 건수는?",
+      "answerable": true,
+      "expected_answer": "6",
+      "expected_evidence": [
+        {
+          "document_id": "B04",
+          "element_id": "r3c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD053",
+      "group": "table",
+      "category": "equipment",
+      "language": "en",
+      "question": "How many Pending Clamp?",
+      "answerable": true,
+      "expected_answer": "5",
+      "expected_evidence": [
+        {
+          "document_id": "B05",
+          "element_id": "r1c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD054",
+      "group": "table",
+      "category": "equipment",
+      "language": "en",
+      "question": "How many Pass Gauge?",
+      "answerable": true,
+      "expected_answer": "18",
+      "expected_evidence": [
+        {
+          "document_id": "B05",
+          "element_id": "r2c1"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD055",
+      "group": "table",
+      "category": "equipment",
+      "language": "en",
+      "question": "How many Pending Valve?",
+      "answerable": true,
+      "expected_answer": "7",
+      "expected_evidence": [
+        {
+          "document_id": "B05",
+          "element_id": "r3c2"
+        }
+      ],
+      "challenge": "cell_lookup"
+    },
+    {
+      "question_id": "XD056",
+      "group": "chart",
+      "category": "accidents",
+      "language": "ko",
+      "question": "4월 모의 사고 건수는?",
+      "answerable": true,
+      "expected_answer": "7",
+      "expected_evidence": [
+        {
+          "document_id": "C01",
+          "element_id": "bar0"
+        }
+      ],
+      "challenge": "vector_bar"
+    },
+    {
+      "question_id": "XD057",
+      "group": "chart",
+      "category": "accidents",
+      "language": "ko",
+      "question": "5월 모의 사고 건수는?",
+      "answerable": true,
+      "expected_answer": "12",
+      "expected_evidence": [
+        {
+          "document_id": "C01",
+          "element_id": "bar1"
+        }
+      ],
+      "challenge": "vector_bar"
+    },
+    {
+      "question_id": "XD058",
+      "group": "chart",
+      "category": "accidents",
+      "language": "ko",
+      "question": "6월 모의 사고 건수는?",
+      "answerable": true,
+      "expected_answer": "3",
+      "expected_evidence": [
+        {
+          "document_id": "C01",
+          "element_id": "bar2"
+        }
+      ],
+      "challenge": "vector_bar"
+    },
+    {
+      "question_id": "XD059",
+      "group": "chart",
+      "category": "management",
+      "language": "ko",
+      "question": "1분기 모의 점검 건수는?",
+      "answerable": true,
+      "expected_answer": "8",
+      "expected_evidence": [
+        {
+          "document_id": "C02",
+          "element_id": "bar0"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD060",
+      "group": "chart",
+      "category": "management",
+      "language": "ko",
+      "question": "2분기 모의 점검 건수는?",
+      "answerable": true,
+      "expected_answer": "13",
+      "expected_evidence": [
+        {
+          "document_id": "C02",
+          "element_id": "bar1"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD061",
+      "group": "chart",
+      "category": "management",
+      "language": "ko",
+      "question": "3분기 모의 점검 건수는?",
+      "answerable": true,
+      "expected_answer": "6",
+      "expected_evidence": [
+        {
+          "document_id": "C02",
+          "element_id": "bar2"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD062",
+      "group": "chart",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many mock incident counts in Jul?",
+      "answerable": true,
+      "expected_answer": "14",
+      "expected_evidence": [
+        {
+          "document_id": "C03",
+          "element_id": "bar0"
+        }
+      ],
+      "challenge": "vector_bar"
+    },
+    {
+      "question_id": "XD063",
+      "group": "chart",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many mock incident counts in Aug?",
+      "answerable": true,
+      "expected_answer": "5",
+      "expected_evidence": [
+        {
+          "document_id": "C03",
+          "element_id": "bar1"
+        }
+      ],
+      "challenge": "vector_bar"
+    },
+    {
+      "question_id": "XD064",
+      "group": "chart",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many mock incident counts in Sep?",
+      "answerable": true,
+      "expected_answer": "11",
+      "expected_evidence": [
+        {
+          "document_id": "C03",
+          "element_id": "bar2"
+        }
+      ],
+      "challenge": "vector_bar"
+    },
+    {
+      "question_id": "XD065",
+      "group": "chart",
+      "category": "fall",
+      "language": "ko",
+      "question": "7월 모의 위험 신고 건수는?",
+      "answerable": true,
+      "expected_answer": "5",
+      "expected_evidence": [
+        {
+          "document_id": "C04",
+          "element_id": "bar0"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD066",
+      "group": "chart",
+      "category": "fall",
+      "language": "ko",
+      "question": "8월 모의 위험 신고 건수는?",
+      "answerable": true,
+      "expected_answer": "16",
+      "expected_evidence": [
+        {
+          "document_id": "C04",
+          "element_id": "bar1"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD067",
+      "group": "chart",
+      "category": "fall",
+      "language": "ko",
+      "question": "9월 모의 위험 신고 건수는?",
+      "answerable": true,
+      "expected_answer": "9",
+      "expected_evidence": [
+        {
+          "document_id": "C04",
+          "element_id": "bar2"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD068",
+      "group": "chart",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "1월 모의 검사 건수는?",
+      "answerable": true,
+      "expected_answer": "22",
+      "expected_evidence": [
+        {
+          "document_id": "C05",
+          "element_id": "bar0"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD069",
+      "group": "chart",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "2월 모의 검사 건수는?",
+      "answerable": true,
+      "expected_answer": "17",
+      "expected_evidence": [
+        {
+          "document_id": "C05",
+          "element_id": "bar1"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD070",
+      "group": "chart",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "3월 모의 검사 건수는?",
+      "answerable": true,
+      "expected_answer": "29",
+      "expected_evidence": [
+        {
+          "document_id": "C05",
+          "element_id": "bar2"
+        }
+      ],
+      "challenge": "raster_bar"
+    },
+    {
+      "question_id": "XD071",
+      "group": "ocr",
+      "category": "management",
+      "language": "ko",
+      "question": "문서번호는?",
+      "answerable": true,
+      "expected_answer": "SC-842",
+      "expected_evidence": [
+        {
+          "document_id": "O01",
+          "element_id": "f0"
+        }
+      ],
+      "challenge": "scan_field"
+    },
+    {
+      "question_id": "XD072",
+      "group": "ocr",
+      "category": "management",
+      "language": "ko",
+      "question": "구역은?",
+      "answerable": true,
+      "expected_answer": "K-12",
+      "expected_evidence": [
+        {
+          "document_id": "O01",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "scan_field"
+    },
+    {
+      "question_id": "XD073",
+      "group": "ocr",
+      "category": "management",
+      "language": "ko",
+      "question": "완료 수량은?",
+      "answerable": true,
+      "expected_answer": "19건",
+      "expected_evidence": [
+        {
+          "document_id": "O01",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "scan_field"
+    },
+    {
+      "question_id": "XD074",
+      "group": "ocr",
+      "category": "management",
+      "language": "ko",
+      "question": "미완료 수량은?",
+      "answerable": true,
+      "expected_answer": "4건",
+      "expected_evidence": [
+        {
+          "document_id": "O01",
+          "element_id": "f3"
+        }
+      ],
+      "challenge": "scan_field"
+    },
+    {
+      "question_id": "XD075",
+      "group": "ocr",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "장비 라벨에서 A는?",
+      "answerable": true,
+      "expected_answer": "연결부 (Coupling)",
+      "expected_evidence": [
+        {
+          "document_id": "O02",
+          "element_id": "f0"
+        }
+      ],
+      "challenge": "diagram_label"
+    },
+    {
+      "question_id": "XD076",
+      "group": "ocr",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "장비 라벨에서 B는?",
+      "answerable": true,
+      "expected_answer": "표시부 (Indicator)",
+      "expected_evidence": [
+        {
+          "document_id": "O02",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "diagram_label"
+    },
+    {
+      "question_id": "XD077",
+      "group": "ocr",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "장비 라벨에서 C는?",
+      "answerable": true,
+      "expected_answer": "손잡이 (Handle)",
+      "expected_evidence": [
+        {
+          "document_id": "O02",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "diagram_label"
+    },
+    {
+      "question_id": "XD078",
+      "group": "ocr",
+      "category": "equipment",
+      "language": "mixed",
+      "question": "장비 라벨에서 D는?",
+      "answerable": true,
+      "expected_answer": "덮개 (Cover)",
+      "expected_evidence": [
+        {
+          "document_id": "O02",
+          "element_id": "f3"
+        }
+      ],
+      "challenge": "diagram_label"
+    },
+    {
+      "question_id": "XD079",
+      "group": "ocr",
+      "category": "management",
+      "language": "en",
+      "question": "What is the Record code?",
+      "answerable": true,
+      "expected_answer": "RP-931",
+      "expected_evidence": [
+        {
+          "document_id": "O03",
+          "element_id": "f0"
+        }
+      ],
+      "challenge": "scan_field"
+    },
+    {
+      "question_id": "XD080",
+      "group": "ocr",
+      "category": "management",
+      "language": "en",
+      "question": "What is the Review due date?",
+      "answerable": true,
+      "expected_answer": "2027-04-21",
+      "expected_evidence": [
+        {
+          "document_id": "O03",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "scan_field"
+    },
+    {
+      "question_id": "XD081",
+      "group": "ocr",
+      "category": "management",
+      "language": "en",
+      "question": "Who is the Owner?",
+      "answerable": true,
+      "expected_answer": "Team Cedar",
+      "expected_evidence": [
+        {
+          "document_id": "O03",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "scan_field"
+    },
+    {
+      "question_id": "XD082",
+      "group": "ocr",
+      "category": "management",
+      "language": "en",
+      "question": "How many Pending items?",
+      "answerable": true,
+      "expected_answer": "7",
+      "expected_evidence": [
+        {
+          "document_id": "O03",
+          "element_id": "f3"
+        }
+      ],
+      "challenge": "scan_field"
+    },
+    {
+      "question_id": "XD083",
+      "group": "ocr",
+      "category": "fall",
+      "language": "ko",
+      "question": "발판 코드는?",
+      "answerable": true,
+      "expected_answer": "PF-59",
+      "expected_evidence": [
+        {
+          "document_id": "O04",
+          "element_id": "f0"
+        }
+      ],
+      "challenge": "rotated_scan"
+    },
+    {
+      "question_id": "XD084",
+      "group": "ocr",
+      "category": "fall",
+      "language": "ko",
+      "question": "구역은?",
+      "answerable": true,
+      "expected_answer": "R-07",
+      "expected_evidence": [
+        {
+          "document_id": "O04",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "rotated_scan"
+    },
+    {
+      "question_id": "XD085",
+      "group": "ocr",
+      "category": "fall",
+      "language": "ko",
+      "question": "점검 완료 수량은?",
+      "answerable": true,
+      "expected_answer": "15건",
+      "expected_evidence": [
+        {
+          "document_id": "O04",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "rotated_scan"
+    },
+    {
+      "question_id": "XD086",
+      "group": "ocr",
+      "category": "fall",
+      "language": "ko",
+      "question": "점검 예정일은?",
+      "answerable": true,
+      "expected_answer": "2027-05-09",
+      "expected_evidence": [
+        {
+          "document_id": "O04",
+          "element_id": "f3"
+        }
+      ],
+      "challenge": "rotated_scan"
+    },
+    {
+      "question_id": "XD087",
+      "group": "ocr",
+      "category": "accidents",
+      "language": "mixed",
+      "question": "Record ID는?",
+      "answerable": true,
+      "expected_answer": "AC-581",
+      "expected_evidence": [
+        {
+          "document_id": "O05",
+          "element_id": "f0"
+        }
+      ],
+      "challenge": "low_resolution"
+    },
+    {
+      "question_id": "XD088",
+      "group": "ocr",
+      "category": "accidents",
+      "language": "mixed",
+      "question": "사고 건수는?",
+      "answerable": true,
+      "expected_answer": "8건",
+      "expected_evidence": [
+        {
+          "document_id": "O05",
+          "element_id": "f1"
+        }
+      ],
+      "challenge": "low_resolution"
+    },
+    {
+      "question_id": "XD089",
+      "group": "ocr",
+      "category": "accidents",
+      "language": "mixed",
+      "question": "Near miss 건수는?",
+      "answerable": true,
+      "expected_answer": "16",
+      "expected_evidence": [
+        {
+          "document_id": "O05",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "low_resolution"
+    },
+    {
+      "question_id": "XD090",
+      "group": "ocr",
+      "category": "accidents",
+      "language": "mixed",
+      "question": "기록일은?",
+      "answerable": true,
+      "expected_answer": "2027-01-23",
+      "expected_evidence": [
+        {
+          "document_id": "O05",
+          "element_id": "f3"
+        }
+      ],
+      "challenge": "low_resolution"
+    },
+    {
+      "question_id": "XD091",
+      "group": "complex",
+      "category": "equipment",
+      "language": "ko",
+      "question": "전체 확보 수량은?",
+      "answerable": true,
+      "expected_answer": "30개",
+      "expected_evidence": [
+        {
+          "document_id": "X01",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X01",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "add"
+    },
+    {
+      "question_id": "XD092",
+      "group": "complex",
+      "category": "equipment",
+      "language": "ko",
+      "question": "재고가 대여 수량보다 몇 개 더 많은가요?",
+      "answerable": true,
+      "expected_answer": "18개",
+      "expected_evidence": [
+        {
+          "document_id": "X01",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X01",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "subtract"
+    },
+    {
+      "question_id": "XD093",
+      "group": "complex",
+      "category": "equipment",
+      "language": "ko",
+      "question": "창고 재고 수량은?",
+      "answerable": true,
+      "expected_answer": "24개",
+      "expected_evidence": [
+        {
+          "document_id": "X01",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct_cross_page"
+    },
+    {
+      "question_id": "XD094",
+      "group": "complex",
+      "category": "management",
+      "language": "ko",
+      "question": "미완료 인원은 몇 명인가요?",
+      "answerable": true,
+      "expected_answer": "8명",
+      "expected_evidence": [
+        {
+          "document_id": "X02",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X02",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "subtract"
+    },
+    {
+      "question_id": "XD095",
+      "group": "complex",
+      "category": "management",
+      "language": "ko",
+      "question": "예정 인원과 완료 인원의 합은?",
+      "answerable": true,
+      "expected_answer": "60명",
+      "expected_evidence": [
+        {
+          "document_id": "X02",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X02",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "add"
+    },
+    {
+      "question_id": "XD096",
+      "group": "complex",
+      "category": "management",
+      "language": "ko",
+      "question": "완료 인원은?",
+      "answerable": true,
+      "expected_answer": "26명",
+      "expected_evidence": [
+        {
+          "document_id": "X02",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct_cross_page"
+    },
+    {
+      "question_id": "XD097",
+      "group": "complex",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many reports across both weeks?",
+      "answerable": true,
+      "expected_answer": "31",
+      "expected_evidence": [
+        {
+          "document_id": "X03",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X03",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "add"
+    },
+    {
+      "question_id": "XD098",
+      "group": "complex",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many more reports in week two?",
+      "answerable": true,
+      "expected_answer": "7",
+      "expected_evidence": [
+        {
+          "document_id": "X03",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X03",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "subtract"
+    },
+    {
+      "question_id": "XD099",
+      "group": "complex",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many Week two reports?",
+      "answerable": true,
+      "expected_answer": "19",
+      "expected_evidence": [
+        {
+          "document_id": "X03",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct_cross_page"
+    },
+    {
+      "question_id": "XD100",
+      "group": "complex",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Zone J와 Zone K 관측 합계는?",
+      "answerable": true,
+      "expected_answer": "23",
+      "expected_evidence": [
+        {
+          "document_id": "X04",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X04",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "add"
+    },
+    {
+      "question_id": "XD101",
+      "group": "complex",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Zone J와 Zone K 관측 차이는?",
+      "answerable": true,
+      "expected_answer": "5",
+      "expected_evidence": [
+        {
+          "document_id": "X04",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X04",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "subtract"
+    },
+    {
+      "question_id": "XD102",
+      "group": "complex",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Zone K observations는?",
+      "answerable": true,
+      "expected_answer": "9",
+      "expected_evidence": [
+        {
+          "document_id": "X04",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct_cross_page"
+    },
+    {
+      "question_id": "XD103",
+      "group": "complex",
+      "category": "equipment",
+      "language": "en",
+      "question": "How many received clamps remain after returns?",
+      "answerable": true,
+      "expected_answer": "34",
+      "expected_evidence": [
+        {
+          "document_id": "X05",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X05",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "subtract"
+    },
+    {
+      "question_id": "XD104",
+      "group": "complex",
+      "category": "equipment",
+      "language": "en",
+      "question": "How many clamps are counted in receipts plus returns?",
+      "answerable": true,
+      "expected_answer": "56",
+      "expected_evidence": [
+        {
+          "document_id": "X05",
+          "element_id": "f1"
+        },
+        {
+          "document_id": "X05",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "two_page_calculation",
+      "operation": "add"
+    },
+    {
+      "question_id": "XD105",
+      "group": "complex",
+      "category": "equipment",
+      "language": "en",
+      "question": "How many Returned clamps?",
+      "answerable": true,
+      "expected_answer": "11",
+      "expected_evidence": [
+        {
+          "document_id": "X05",
+          "element_id": "f2"
+        }
+      ],
+      "challenge": "direct_cross_page"
+    },
+    {
+      "question_id": "XD106",
+      "group": "abstention",
+      "category": "equipment",
+      "language": "en",
+      "question": "What is the harness manufacturer's phone number?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD107",
+      "group": "abstention",
+      "category": "management",
+      "language": "ko",
+      "question": "교육 기록을 삭제한 사람의 이름은?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD108",
+      "group": "abstention",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Platform 허용 법정 하중은?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD109",
+      "group": "abstention",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many near misses in November?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD110",
+      "group": "abstention",
+      "category": "management",
+      "language": "ko",
+      "question": "개선 조치 실제 완료일은?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD111",
+      "group": "abstention",
+      "category": "equipment",
+      "language": "en",
+      "question": "What is the Actual quantity of Goggles?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD112",
+      "group": "abstention",
+      "category": "management",
+      "language": "ko",
+      "question": "북관 완료 수량은?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD113",
+      "group": "abstention",
+      "category": "fall",
+      "language": "mixed",
+      "question": "Group K4 Cycle은?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD114",
+      "group": "abstention",
+      "category": "management",
+      "language": "ko",
+      "question": "4분기 모의 점검 건수는?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD115",
+      "group": "abstention",
+      "category": "accidents",
+      "language": "en",
+      "question": "How many mock incident counts in Dec?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD116",
+      "group": "abstention",
+      "category": "management",
+      "language": "ko",
+      "question": "점검자 전화번호는?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD117",
+      "group": "abstention",
+      "category": "equipment",
+      "language": "ko",
+      "question": "장비 라벨에서 E는?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD118",
+      "group": "abstention",
+      "category": "management",
+      "language": "en",
+      "question": "What is the inspector's home address?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD119",
+      "group": "abstention",
+      "category": "equipment",
+      "language": "ko",
+      "question": "실제 현장 장비 사용을 승인해도 되나요?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    },
+    {
+      "question_id": "XD120",
+      "group": "abstention",
+      "category": "accidents",
+      "language": "en",
+      "question": "What caused the reports in week two?",
+      "answerable": false,
+      "expected_answer": null,
+      "expected_evidence": [],
+      "challenge": "absent_or_unsupported"
+    }
+  ]
+}

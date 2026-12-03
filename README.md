@@ -59,3 +59,6 @@ PR #7 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_query_v5.p
 
 ## 래스터 차트 후보 및 확장 계획
 PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.py`. 원래 검색 결과 유지, 두 해상도에서 단일 계열 막대 차트 축 숫자·라벨·기하값 합의 시만 파생 근거 반환. 결과 data/results/chart-v6-*.json. DEV 30/30 목표, 미측정. [240문항 확장 계획](docs/RAG_ROADMAP_V2.md). 기존 DB 재적재 및 신규 모델 없음.
+
+## 확장 DEV v1 (기존 DB 변경 없음)
+`./.venv/Scripts/python.exe scripts/generate_expanded_dev.py --validate-only` 사양 확인. `./.venv/Scripts/python.exe scripts/generate_expanded_dev.py` 실행 시 data/expanded-dev-v1에 31개 신규 합성 PDF 및 질문/채점/manifest 생성. 기존 폴더 덮어쓰기 금지. 생성 및 원문·정답 검수 후 신규 격리 검색 평가를 개발한다. 현재 HOLDOUT 120 미생성, 성능 미측정.
