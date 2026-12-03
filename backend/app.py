@@ -8,6 +8,8 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Depends, Header
 from pydantic import BaseModel, Field
 from .records import validate, compare, overview
+from . import synthetic_workspace
+from fastapi.responses import FileResponse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -47,7 +49,14 @@ def records():
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "engine_ready": False, "mode": "offline", "scope": "synthetic"}
+    ready = False
+    if synthetic_workspace.enabled():
+        try:
+            synthetic_workspace.catalog()
+            ready = True
+        except Exception:
+            pass
+    return {"status": "ok", "engine_ready": ready, "mode": "offline", "scope": "synthetic"}
 
 @app.get("/api/history", dependencies=[Depends(require_admin)])
 def history():
@@ -89,7 +98,32 @@ def comparison(a: str, b: str):
 
 class Question(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
+    category: str | None = None
 
 @app.post("/api/ask")
 def ask(payload: Question):
-    raise HTTPException(503, "RAG 엔진이 아직 연결되지 않았어요.")
+    if not synthetic_workspace.enabled():
+        raise HTTPException(503, "로컬 합성 문서 엔진이 비활성화되어 있어요.")
+    if payload.category not in synthetic_workspace.CATEGORIES or not payload.question.strip():
+        raise HTTPException(422, "문서 분야와 질문을 확인해 주세요.")
+    try:
+        return synthetic_workspace.ask(payload.question.strip(), payload.category)
+    except Exception as exc:
+        raise HTTPException(503, "로컬 문서 또는 검색 연결을 확인해 주세요.") from exc
+
+@app.get("/api/documents")
+def documents():
+    try:
+        return synthetic_workspace.public_docs(synthetic_workspace.catalog())
+    except Exception as exc:
+        raise HTTPException(503, "로컬 합성 문서를 확인해 주세요.") from exc
+
+@app.get("/api/documents/{document_id}/pdf")
+def original_pdf(document_id: str):
+    try:
+        docs = synthetic_workspace.catalog()
+    except Exception as exc:
+        raise HTTPException(503, "로컬 합성 문서를 확인해 주세요.") from exc
+    if document_id not in docs:
+        raise HTTPException(404, "문서 없음")
+    return FileResponse(docs[document_id][1], media_type="application/pdf", headers={"X-Content-Type-Options":"nosniff"})
