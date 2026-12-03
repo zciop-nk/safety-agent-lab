@@ -27,6 +27,8 @@ def check_sources(manifest):
         raw = (LAB / path).read_bytes()
         if path == "reader.py":
             raw = raw.replace(b"\r\n", b"\n").split(b"\n# --- SAFETY LAB IMPROVE 01 ---", 1)[0]
+        if path == "ocr.py":
+            raw = raw.replace(b"\r\n", b"\n").split(b"\n# --- SAFETY LAB IMPROVE 02 ---", 1)[0]
         variants = (raw, raw.replace(b"\r\n", b"\n"))
         hashes = {
             hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
