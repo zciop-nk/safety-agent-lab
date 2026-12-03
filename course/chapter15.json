@@ -13,7 +13,6 @@
     }
   },
   "required_files": [
-    "README.md",
     ".env.example",
     "requirements-lock.txt",
     "requirements-ocr.txt",
@@ -44,5 +43,164 @@
   ],
   "default_mode": "OFFLINE",
   "paid_calls": false,
-  "source_policy": "Local sparse checkout; no upstream source or generated data committed to this repository."
+  "source_policy": "Instructor class material included at student's request; attribution retained; no secrets, real documents or runtime state.",
+  "source_dir": "engine/chapter15",
+  "source_files": [
+    {
+      "path": ".env.example",
+      "source_blob_sha": "41599f3c1cdd5f97387c7ff2d93e9cdf3f21b4cd"
+    },
+    {
+      "path": ".gitattributes",
+      "source_blob_sha": "2a725dabf582f412b82b2e1758a2687e60d6c9d9"
+    },
+    {
+      "path": ".gitignore",
+      "source_blob_sha": "ba30c655c6d564ba1c36fc0baee1c2f4619a26d3"
+    },
+    {
+      "path": "agent.py",
+      "source_blob_sha": "13c405ec1c13acf7797fe395287065994ea8bc4d"
+    },
+    {
+      "path": "app.py",
+      "source_blob_sha": "0b3325c140a0bec6e49f6376b8144a32ad6b9500"
+    },
+    {
+      "path": "chunking.py",
+      "source_blob_sha": "f5cf0aed32ca3615e5fcc7e2a1b297562cff54ab"
+    },
+    {
+      "path": "common.py",
+      "source_blob_sha": "f6ff79ae2a277cbb2ff4a4d80517be2c62cff29f"
+    },
+    {
+      "path": "compose.yaml",
+      "source_blob_sha": "2ff96ef044df5f6810ca886a1564e8e7db93c2ed"
+    },
+    {
+      "path": "evaluate.py",
+      "source_blob_sha": "a0ba8ddcca13101a6d40b6c022abf58ecb64cc52"
+    },
+    {
+      "path": "evaluation/extended-v1.json",
+      "source_blob_sha": "915f42c9b6c8dd93241f07a5129f6c0eaac6ea4a"
+    },
+    {
+      "path": "evaluation/retrieval-v1.json",
+      "source_blob_sha": "afe52722dc7fb3ed007d256eb37b71be47adb748"
+    },
+    {
+      "path": "evaluation/synthetic-v1.json",
+      "source_blob_sha": "0ec390b2f858f4859296a77fbc99d7ecdcbec704"
+    },
+    {
+      "path": "extraction.py",
+      "source_blob_sha": "ef829dd754e55ae32900f85bcf56be099bf64913"
+    },
+    {
+      "path": "live_agent.py",
+      "source_blob_sha": "ab2c9a5daaeb1b35ecb90cc9bcd14aa26f0ebaef"
+    },
+    {
+      "path": "mcp_client.py",
+      "source_blob_sha": "7fc912e9454ee400dcaa93b207ee5ca53a115727"
+    },
+    {
+      "path": "mcp_server.py",
+      "source_blob_sha": "d97e896cdadf20cf5c2097480bc289f6ca388dd5"
+    },
+    {
+      "path": "ocr.py",
+      "source_blob_sha": "9a5e7186ed33d077ec69fb5c2cbe6edd3c73cdbe"
+    },
+    {
+      "path": "pipeline.py",
+      "source_blob_sha": "3628f5efcdaaf0c71deb771dc2f8521eb1b78192"
+    },
+    {
+      "path": "reader.py",
+      "source_blob_sha": "dd019d4c8241dd615222d0131841b9a92a872ffb"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "source_blob_sha": "a8ecaf6de9b9848757c407ffd06c60b8825f8097"
+    },
+    {
+      "path": "requirements-ocr.txt",
+      "source_blob_sha": "0918cb8b067be7fa5913b00debfae931c6d78c45"
+    },
+    {
+      "path": "retrieval.py",
+      "source_blob_sha": "7bc5c497f3ae9053e19df39fc88080a946444cd7"
+    },
+    {
+      "path": "schema.sql",
+      "source_blob_sha": "3234cbd92d0b9163d5dbca2038ba88b1adc91c20"
+    },
+    {
+      "path": "scripts/bootstrap.py",
+      "source_blob_sha": "020f24a5fe7273d169c9d420c76e23db39c0c9b1"
+    },
+    {
+      "path": "scripts/generate_fixture.py",
+      "source_blob_sha": "9e7a131ab0576f3850781b13ec3c2b1a998b30c8"
+    },
+    {
+      "path": "scripts/generate_pdf_types.py",
+      "source_blob_sha": "0a17c32d1747f8e7ad04beb5a2f49d150605d5a9"
+    },
+    {
+      "path": "scripts/large_pdf_lab.py",
+      "source_blob_sha": "7f6166400b3d367a2d40756f1a0fe93597ebb0e3"
+    },
+    {
+      "path": "scripts/pdf_types_lab.py",
+      "source_blob_sha": "e8c3dd339c46a8c0fca285368ad7318faf6f8f78"
+    },
+    {
+      "path": "scripts/preflight.ps1",
+      "source_blob_sha": "8ca1be17cdc0c14336196f5eaf197d0910dd4dbb"
+    },
+    {
+      "path": "scripts/register_synthetic.py",
+      "source_blob_sha": "e8fdf599c2ea39b7d553f6f79285a055cc05a109"
+    },
+    {
+      "path": "scripts/retrieval_quality.py",
+      "source_blob_sha": "9a804bd8fe1095e3efd465b3a5af396ed5e6878d"
+    },
+    {
+      "path": "scripts/seed.py",
+      "source_blob_sha": "740b49ff61b23dfdd81a0c9bec2ed4fab3e26c1b"
+    },
+    {
+      "path": "scripts/setup.ps1",
+      "source_blob_sha": "073e3f14da48eeefb84bc961a4bdb1810e628149"
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "source_blob_sha": "5045a299ae0c493e8303cc4cc07c31f11b1972bd"
+    },
+    {
+      "path": "scripts/stop.ps1",
+      "source_blob_sha": "979e5bef85e7cf9fafc5074fe8af184bac8f1fd6"
+    },
+    {
+      "path": "tests/service_integration.py",
+      "source_blob_sha": "d4c5817d2dee73e313cc247424f46ba039031c8b"
+    },
+    {
+      "path": "tests/test_data.py",
+      "source_blob_sha": "1a75bf2a74ce5b4e85e0e1762c9c8b09aee0bcf1"
+    },
+    {
+      "path": "tests/test_pdf_types.py",
+      "source_blob_sha": "2079bb5899f46534346b692ebbe08392a00ba097"
+    },
+    {
+      "path": "tests/test_service.py",
+      "source_blob_sha": "1e2a5331b831415e61548a8aefc8048a68385c36"
+    }
+  ]
 }

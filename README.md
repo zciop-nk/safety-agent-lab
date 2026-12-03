@@ -43,4 +43,4 @@ http://127.0.0.1:5173/admin 에서 키로 로그인. 공개 서비스 메뉴에�
 GitHub Actions 자동 실행은 중지. 추가 지출을 승인하지 않습니다. Windows에서 Python 및 npm 의존성 설치 후 저장소 루트에서 `& .\scripts\verify.ps1`을 실행하세요. 현재 커밋 SHA, Python 테스트, React 빌드를 검증합니다. 실패 시 즉시 중단하며, 실제 통과 결과와 커밋 SHA를 PR에 기록합니다. 로컬 검증은 GitHub CI 통과로 표시하지 않습니다. 병합 뒤 관리자 화면에서 GitHub 병합 기록을 갱신합니다.
 
 ## Chapter 15 실습 자료 준비
-`& .\scripts\prepare_chapter15.ps1`로 교안 R1 기준 자료만 프로젝트 내부 `.course/`에 내려받습니다. [파일 구성 및 진행 순서](course/README.md). 기존 UI와 분리하고 원본은 원격에 재게시하지 않습니다.
+교안 R1 선별 원본은 `engine/chapter15/`에 포함합니다. `& .\scripts\prepare_chapter15.ps1`로 `.course/`에 독립 실행 복사본을 준비합니다. [파일 구성 및 진행 순서](course/README.md). 원저자와 커밋 명시, 실제 문서·키·DB 제외.
