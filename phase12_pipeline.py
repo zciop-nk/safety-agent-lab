@@ -71,7 +71,13 @@ class Pipeline:
     def complete(self,doc,left,right):
         self.validate_hit(left["hit"],left["hit"]["category"])
         self.validate_hit(right["hit"],right["hit"]["category"])
-        return self.page_counts[doc]==2 and {left["hit"]["page"],right["hit"]["page"]}=={1,2}
+        if self.page_counts[doc]!=2 or {left["hit"]["page"],right["hit"]["page"]}!={1,2}:
+            return False
+        # Implicit two-period arithmetic requires exactly the two observed
+        # numerical fields in the complete source, not merely two retrieved hits.
+        from explicit_calculation import FIELD
+        fields=[(page,line) for page in (1,2) for line in self.pages[(doc,page)] if FIELD.fullmatch(line)]
+        return len(fields)==2 and set(fields)=={(left["hit"]["page"],left["line"]),(right["hit"]["page"],right["line"])}
 
     def text(self,q,p):
         if p["answer"] is not None:

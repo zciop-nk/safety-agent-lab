@@ -174,7 +174,7 @@ def expanded_operation(question,a,b,complete_two_pages):
         if not residual:
             return "difference"
     # For ordered subtraction, compare the actual clauses separately.
-    match=re.fullmatch(r"(.+?)(?:이|가)?\s*(.+?)보다\s*몇\s*(?:개|건|명)?\s*더\s*많(?:은가요|나요|습니까|은지)\??",q)
+    match=re.fullmatch(r"(.+?)(?:이|가)?\s+(.+?)보다\s*몇\s*(?:개|건|명)?\s*더\s*많(?:은가요|나요|습니까|은지)\??",q)
     if match and ta<=terms(match[1]) and tb<=terms(match[2]):
         return "subtract"
     # "Across both" and relative week questions need the complete two-page

@@ -28,6 +28,7 @@ class Phase12Tests(unittest.TestCase):
     def test_expanded_calc(self):
         self.assertEqual(expanded_operation("How many reports across both weeks?","Week one reports","Week two reports",True),"add")
         self.assertIsNone(expanded_operation("How many reports across both weeks?","Week one reports","Week two reports",False))
+        self.assertEqual(expanded_operation("재고가 대여 수량보다 몇 개 더 많은가요?","창고 재고","대여 수량",True),"subtract")
         self.assertEqual(expanded_operation("How many more reports in week two?","Week two reports","Week one reports",True),"subtract")
 
     def test_ocr_consensus(self):

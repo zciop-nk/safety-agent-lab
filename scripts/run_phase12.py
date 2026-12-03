@@ -31,6 +31,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--cross-python",type=Path)
     ap.add_argument("--cross-model",type=Path)
+    ap.add_argument("--cross-download-failed",action="store_true")
     args=ap.parse_args()
     if bool(args.cross_python)!=bool(args.cross_model):
         raise RuntimeError("Supply both optional cross-encoder paths")
@@ -79,7 +80,7 @@ def main():
     if summary(base)!=ref["candidate"] or summary(base)["grounded_accuracy"]!=.6083:
         raise RuntimeError("Baseline metrics mismatch")
     stages=[];details={}
-    def run(name,fn):
+    def run_stage(name,fn):
         nonlocal current
         start=time.perf_counter()
         print("STAGE "+name,flush=True)
@@ -101,12 +102,20 @@ def main():
         if decision["accepted"]:
             current=proposed
         print(name+": "+stages[-1]["status"],flush=True)
+    def run(name,fn):
+        try:
+            run_stage(name,fn)
+        except (OSError,RuntimeError,ValueError,KeyError,TypeError) as exc:
+            stages.append({"stage":name,"status":"ERROR","before":summary(rows(current))["grounded_accuracy"],
+                           "candidate":None,"grounded_improved":[],"grounded_regressed":[],"wrong_answers":[],
+                           "claim_failures":{},"error":type(exc).__name__,"message":str(exc)[:300]})
+            print(name+": ERROR (previous accepted state retained)",flush=True)
     run("ocr_row_and_low_resolution",lambda q,p:pipe.ocr.apply(q["question"],p,False))
     run("ocr_rotation",lambda q,p:pipe.ocr.apply(q["question"],p,True))
     run("bilingual_fields",lambda q,p:pipe.text(q["question"],p))
     run("compound_calculation",lambda q,p:pipe.calc(q["question"],p))
     run("page_diversity",lambda q,p:propose_retrieval(q,p,diversify(p["hits"],pools[q["question_id"]]),pipe))
-    cross_info={"status":"SKIPPED_NOT_REQUESTED"}
+    cross_info={"status":"SKIPPED_DOWNLOAD_FAILED" if args.cross_download_failed else "SKIPPED_NOT_REQUESTED"}
     if args.cross_model:
         try:
             pairs=[];spans={}
@@ -149,7 +158,7 @@ def main():
     concise={"commit":result["commit"],"gate":gate,"baseline":result["baseline"],"final":result["final"],
              "stages":[{"stage":s["stage"],"status":s["status"],"before":s["before"],"candidate":s["candidate"],
                         "gain":s["grounded_improved"],"loss":s["grounded_regressed"],"wrong":s["wrong_answers"],
-                        "claim_failures":s["claim_failures"]} for s in stages],
+                        "claim_failures":s["claim_failures"],"error":s.get("error"),"message":s.get("message")} for s in stages],
              "group_accuracy":{g:{"answered":v["answered"],"n":v["n"],"grounded_accuracy":v["grounded_accuracy"]} for g,v in result["by_group"].items()},
              "cross_encoder":cross_info,"saved":str(out)}
     brief=out.with_name(out.stem+"-summary.json")
