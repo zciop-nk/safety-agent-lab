@@ -44,6 +44,26 @@ class ConsensusTests(unittest.TestCase):
         self.assertIsNone(reader.consensus_line("Zone: Q -72", "Q -72", "ocr_code_split", rows))
 
 
+    def test_delimiter_spacing_does_not_split_consensus(self):
+        rows = [observed("구역: B-03", 0.9413, "gray-small"),
+                observed("구역: B -03", 0.8887, "contrast-original"),
+                observed("구역:B-03", 0.9922, "contrast-large")]
+        result = reader.consensus_line("구역: B -03", "B -03", "ocr_code_split", rows)
+        self.assertEqual(result["agreed_value"], "B-03")
+        self.assertEqual(result["observed_line"], "구역:B-03")
+        self.assertEqual([item["observed_line"] for item in result["support"]],
+                         ["구역: B-03", "구역:B-03"])
+
+    def test_broken_value_spacing_is_not_normalised(self):
+        rows = [observed("Zone: Q -72", view="a"), observed("Zone:Q- 72", view="b"),
+                observed("Zone: Q-72", view="c")]
+        self.assertIsNone(reader.consensus_line("Zone: Q -72", "Q -72", "ocr_code_split", rows))
+
+    def test_different_field_does_not_vote(self):
+        rows = [observed("Zone: Q-72", view="a"), observed("Owner: Q-72", view="b")]
+        self.assertIsNone(reader.consensus_line("Zone: Q -72", "Q -72", "ocr_code_split", rows))
+
+
 class AnswerRetryTests(unittest.TestCase):
     def setUp(self):
         self.env = patch.dict("os.environ", {"LAB_OCR_ANSWER_POLICY": "verify"})
@@ -74,3 +94,13 @@ class AnswerRetryTests(unittest.TestCase):
     def test_unknown_question_stays_withheld(self):
         answer = reader.build_ocr_answer(reader.answer, lambda *_: self.fail("Must not retry absent field"))
         self.assertIsNone(answer("What is the phone?", [self.hit])[0])
+
+    def test_delimiter_spacing_full_answer(self):
+        answer = reader.build_ocr_answer(reader.answer, lambda *_: [
+            observed("Zone: Q-72", 0.94, "a"),
+            observed("Zone:Q-72", 0.99, "b")])
+        review = {}
+        value, hit, rank = answer("What is the zone?", [self.hit], review)
+        self.assertEqual((value, rank), ("Q-72", 1))
+        self.assertEqual(hit["content"], "Zone:Q-72")
+        self.assertEqual(review["ocr_retry"]["agreed_value"], "Q-72")

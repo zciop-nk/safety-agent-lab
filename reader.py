@@ -228,7 +228,7 @@ def _valid_retry_value(value, reason):
 
 
 def consensus_line(source, value, reason, observations, threshold=0.85):
-    """Accept only a directly observed, uniquely agreed line with the same non-space text.
+    """Accept a uniquely agreed parsed value from directly observed lines.
 
     All high-confidence compact-equivalent alternatives must agree. A known low-confidence
     line or changed digits/letters cannot be repaired by whitespace guessing.
@@ -266,13 +266,20 @@ def consensus_line(source, value, reason, observations, threshold=0.85):
             continue
         if ocr_value_issue(clean, {"content_type": "ocr_text", "content": line["text"]}):
             continue
-        votes.setdefault(line["text"], []).append({"view": name, "confidence": line["confidence"]})
+        # Compare the exact parsed value, not harmless whitespace around the field delimiter.
+        # Keep every raw observation and never remove whitespace inside the answer value.
+        votes.setdefault(clean, []).append({"view": name, "confidence": line["confidence"],
+                                           "observed_line": line["text"]})
     if len(votes) != 1:
         return None
-    corrected, support = next(iter(votes.items()))
+    agreed_value, support = next(iter(votes.items()))
     if len(support) < 2:
         return None
-    return {"original_line": source, "observed_line": corrected, "support": support, "reason": reason}
+    # Use an actual observed line as evidence; keep the original field spelling when possible.
+    # Prefer the strongest observation among the agreeing views, with stable tie-breaking.
+    corrected = max(support, key=lambda item: item["confidence"])["observed_line"]
+    return {"original_line": source, "observed_line": corrected, "agreed_value": agreed_value,
+            "support": support, "reason": reason}
 
 
 def build_ocr_answer(original_answer, observe):
