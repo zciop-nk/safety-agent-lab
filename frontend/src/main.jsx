@@ -1,6 +1,7 @@
 import React, {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import './style.css';
+import PublicApp from './PublicApp.jsx';
 
 const labels={improved:'▲ 개선',regressed:'▼ 회귀',stable_pass:'✓ 유지 통과',stable_fail:'✕ 유지 실패',missing:'? 기록 없음'};
 async function request(path,signal,headers={}){const r=await fetch('/api/'+path,{signal,headers,cache:'no-store'});if(!r.ok){const e=Error('서버 응답 '+r.status);e.status=r.status;throw e}return r.json()}
@@ -24,11 +25,6 @@ function RunSelect({label,value,onChange,runs,disabled=false}){
  const choose=i=>{if(options[i])onChange(options[i].value);close(true)};
  const key=e=>{if(e.key==='Escape'){e.preventDefault();close(true)}else if(e.key==='Tab'){close()}else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();setActive(i=>e.key==='Home'?0:e.key==='End'?options.length-1:Math.max(0,Math.min(options.length-1,i+(e.key==='ArrowDown'?1:-1))))}else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(active)}};
  return <div className="select-field" ref={root} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))close()}}><span id={id+'-label'} className="field-label">{label}</span><button type="button" className="select-trigger" ref={trigger} aria-labelledby={id+'-label '+id+'-value'} aria-haspopup="listbox" aria-expanded={open} aria-controls={open?id+'-list':undefined} disabled={disabled} onClick={()=>open?close():openList()} onKeyDown={e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();openList()}}}><span id={id+'-value'}>{options[index].label}</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>{open&&<div className="select-list" id={id+'-list'} ref={list} role="listbox" tabIndex={0} aria-labelledby={id+'-label'} aria-activedescendant={id+'-'+active} onKeyDown={key}>{options.map((o,i)=><div id={id+'-'+i} key={o.value} role="option" aria-selected={i===index} className={'select-option'+(i===active?' focused':'')+(i===index?' chosen':'')} onPointerMove={()=>setActive(i)} onMouseDown={e=>e.preventDefault()} onClick={()=>choose(i)}><span>{o.label}</span>{i===index&&<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>}</div>)}{!runs.length&&<p className="select-empty">아직 실행 기록이 없어요.</p>}</div>}</div>
-}
-function PublicApp(){
- const [health,setHealth]=useState(null),[question,setQuestion]=useState('');
- useEffect(()=>{request('health').then(setHealth).catch(()=>setHealth(null))},[]);
- return <><header><a className="brand" href="/">SAFETY AGENT LAB</a><span className="public-title">산업안전 문서 검색</span></header><main><div className="agent"><h1>안전 문서에서 근거를 찾아요.</h1><p>점검 기준, 장비 관리, 교육 및 기록에 대해 확인할 수 있어요.</p><section><h2>무엇을 확인하고 싶으세요?</h2><label className="field-label" htmlFor="question">질문</label><textarea id="question" value={question} onChange={e=>setQuestion(e.target.value)} placeholder="확인하고 싶은 내용을 입력하세요." maxLength={2000}/><div className="actions"><span className="meta">{question.length}/2000</span><button className="primary" disabled>질문하기</button></div><p className="meta" role="status">{health?'현재 답변 서비스를 이용할 수 없어요.':'서비스 연결을 확인해 주세요.'}</p></section><p className="meta">문서 정보 확인용 서비스입니다. 현장 안전 판단과 작업 승인을 대신하지 않습니다.</p></div></main><footer>Safety Agent Lab</footer></>
 }
 function AdminGate(){
  const [token,setToken]=useState(''),[input,setInput]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false);
