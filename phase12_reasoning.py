@@ -73,6 +73,7 @@ FIELD=re.compile(r"^\s*([^:\n]{1,100}):\s*(.{1,100})\s*$")
 
 def terms(text):
     s=text.casefold()
+    s=re.sub(r"(?:얼마인가요|얼마인가|얼마입니까|얼마예요|무엇인가요|무엇입니까|알려\s*주세요|알려\s*줘)\s*[?？.!]*$"," ",s)
     # Periods are checked separately, including cross-language month names.
     s=re.sub(r"(?<!\d)(?:1[0-2]|[1-9])\s*월|(?<!\d)[1-4]\s*분기|\bq[1-4]\b"," ",s,flags=re.I)
     for m in "january february march april may june july august september october november december".split():

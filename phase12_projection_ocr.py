@@ -14,6 +14,7 @@ import ocr
 from raster_layout_fallback import png
 from structured_fallback import COUNT_TITLE
 from phase12_reasoning import FIELD, simple_value
+from scan_input import prepare
 
 def normalized(text):
     s=" ".join(text.casefold().split())
@@ -151,20 +152,15 @@ class ProjectionOCR:
             if not 1<=page_no<=len(pdf):
                 raise RuntimeError("Invalid source page")
             page=pdf[page_no-1]
-            images=page.get_image_info(xrefs=True)
-            if len(images)!=1 or images[0]["xref"]<=0 or COUNT_TITLE.search(page.get_text()):
+            if COUNT_TITLE.search(page.get_text()):
+                result["input_diagnostic"]={"reason":"COUNT_CHART"}
                 self.cache[k]=result
                 return result
-            info=images[0];rect=pymupdf.Rect(info["bbox"])
-            if rect.is_empty or not page.rect.contains(rect) or info["width"]*info["height"]>16_000_000:
+            native,rendered,rect,diagnostic=prepare(pdf,page)
+            result["input_diagnostic"]=diagnostic
+            if native is None:
                 self.cache[k]=result
                 return result
-            with Image.open(io.BytesIO(pdf.extract_image(info["xref"])["image"])) as source:
-                native=source.convert("RGB")
-            # Correct the PDF presentation back to the embedded image aspect.
-            # The two views are still the same source, not independent evidence.
-            with Image.open(io.BytesIO(page.get_pixmap(clip=rect,dpi=240).tobytes("png"))) as source:
-                rendered=source.convert("RGB").resize(native.size,Image.Resampling.LANCZOS)
             captions=[]
             for block in page.get_text("dict")["blocks"]:
                 for line in block.get("lines",[]):
