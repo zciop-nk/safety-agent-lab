@@ -71,3 +71,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## Hybrid DEV 후보
 `./.venv/Scripts/python.exe scripts/compare_expanded_hybrid.py` — hash-ko 단독 실패 이후 hash-v1/hash-ko-v1/BM25 각 top10, RRF k=60, 최종 top5 비교. 기존 120문항 기준선 재현 필수. `./.venv/Scripts/python.exe scripts/diagnose_expanded_dev.py`는 기존 결과의 실제 청크/보류 로그를 출력. 기존 DB·모델 설치·유료 호출 없음. 신규 실측 전.
+
+## 구조화 답변 후보
+`./.venv/Scripts/python.exe scripts/compare_expanded_structured.py` — 검증된 Hybrid top5 저장 결과를 재생, 기존 답변 유지 후 보류 문항에서만 단위 헤더 및 실제 PDF 벡터 막대 분석 비교. 검색·추출 인덱스 재생성 없음. 표와 차트 결과 각각 기록. 기존 결과의 응답 시간을 재사용하므로 속도 비교 금지. 래스터·다국어·계산 미개선, 독립 검증 전.
