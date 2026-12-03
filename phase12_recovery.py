@@ -84,7 +84,7 @@ class Recovery:
                         if m and counts[m[1].strip().casefold()]==1 and simple_value(m[2].strip()):
                             self.add(doc_id,page_no,"verified_text_field",titles,
                                      {"key":m[1].strip(),"value":m[2].strip(),"line":line})
-                    if page.get_image_info(xrefs=True):
+                    if page.get_image_info():
                         obs=self.ocr.observe(doc_id,page_no)
                         if obs["status"]=="OK":
                             for f in obs["facts"]:
