@@ -120,3 +120,28 @@ def ocr_png(png_bytes):
     mean = round(sum(line["confidence"] for line in lines) / len(lines), 4)
     status = "LOW_CONFIDENCE" if any(line["low_confidence"] for line in lines) else "OK"
     return {"status": status, "engine": name, "lines": lines, "mean_confidence": mean}
+
+# --- SAFETY LAB IMPROVE 02 ---
+def retry_views(png_bytes):
+    """Bounded local re-OCR on different image presentations; never rewrite recognised text."""
+    from PIL import Image, ImageOps
+
+    with Image.open(io.BytesIO(png_bytes)) as original:
+        if original.width * original.height > 16_000_000:
+            return []
+        gray = original.convert("L")
+    runs = []
+    for name, scale, contrast in (("gray-small", 0.8, False),
+                                  ("contrast-original", 1.0, True),
+                                  ("contrast-large", 1.25, True)):
+        size = (max(1, round(gray.width * scale)), max(1, round(gray.height * scale)))
+        if size[0] * size[1] > 16_000_000:
+            continue
+        image = gray.resize(size, Image.Resampling.LANCZOS)
+        if contrast:
+            image = ImageOps.autocontrast(image)
+        buffer = io.BytesIO()
+        image.save(buffer, "PNG")
+        result = ocr_png(buffer.getvalue())
+        runs.append({"view": name, "status": result["status"], "lines": result["lines"]})
+    return runs

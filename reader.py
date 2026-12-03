@@ -202,3 +202,134 @@ def build_reader(original_read: Callable) -> Callable:
             return None
         return original_read(translated, hit)
     return read
+
+# --- SAFETY LAB IMPROVE 02 ---
+def _compact_ocr(text):
+    """Use compact form only to compare observations, never as an answer."""
+    return re.sub(r"\s+", "", text)
+
+
+def _valid_retry_value(value, reason):
+    from datetime import date
+
+    if reason == "ocr_digit_split":
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return False
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            return False
+        return True
+    if reason == "ocr_code_split":
+        return bool(re.fullmatch(r"[A-Z]{1,4}-\d{1,8}", value))
+    if reason == "ocr_word_fragment":
+        return bool(re.fullmatch(r"[^()\n]+\s*\([A-Za-z]{3,30}\)", value))
+    return False
+
+
+def consensus_line(source, value, reason, observations, threshold=0.85):
+    """Accept a uniquely agreed parsed value from directly observed lines.
+
+    All high-confidence compact-equivalent alternatives must agree. A known low-confidence
+    line or changed digits/letters cannot be repaired by whitespace guessing.
+    """
+    source_pairs = pairs(source)
+    if len(source_pairs) != 1 or source_pairs[0][1] != value:
+        return None
+    key = source_pairs[0][0]
+    target = _compact_ocr(source)
+    votes = {}
+    seen = set()
+    for run in observations:
+        name = run.get("view")
+        if not isinstance(name, str) or not name or name in seen:
+            return None
+        seen.add(name)
+        if run.get("status") not in ("OK", "LOW_CONFIDENCE"):
+            continue
+        matching = [line for line in run.get("lines", [])
+                    if _compact_ocr(line.get("text", "")) == target]
+        if len(matching) > 1:
+            return None
+        if not matching:
+            continue
+        line = matching[0]
+        if line.get("low_confidence", True) or line.get("confidence", 0) < threshold:
+            continue
+        found = pairs(line["text"])
+        if len(found) != 1 or _compact_ocr(found[0][0]) != _compact_ocr(key):
+            continue
+        # An unchanged broken observation is not a clean vote; conflicting clean
+        # observations are rejected below.
+        clean = found[0][1]
+        if clean == value or not _valid_retry_value(clean, reason):
+            continue
+        if ocr_value_issue(clean, {"content_type": "ocr_text", "content": line["text"]}):
+            continue
+        # Compare the exact parsed value, not harmless whitespace around the field delimiter.
+        # Keep every raw observation and never remove whitespace inside the answer value.
+        votes.setdefault(clean, []).append({"view": name, "confidence": line["confidence"],
+                                           "observed_line": line["text"]})
+    if len(votes) != 1:
+        return None
+    agreed_value, support = next(iter(votes.items()))
+    if len(support) < 2:
+        return None
+    # Use an actual observed line as evidence; keep the original field spelling when possible.
+    # Prefer the strongest observation among the agreeing views, with stable tie-breaking.
+    corrected = max(support, key=lambda item: item["confidence"])["observed_line"]
+    return {"original_line": source, "observed_line": corrected, "agreed_value": agreed_value,
+            "support": support, "reason": reason}
+
+
+def build_ocr_answer(original_answer, observe):
+    """Retry only if the original reader abstained; preserve rank, source and OCR guard."""
+    def answer_with_retry(question, hits, review=None):
+        initial = {}
+        value, hit, rank = original_answer(question, hits, initial)
+        if review is not None:
+            review.update(initial)
+        if value is not None or ocr_policy() != "verify":
+            return value, hit, rank
+        attempts = []
+        for withheld in initial.get("withheld", [])[:3]:
+            reason = withheld["reason"]
+            if reason not in ("ocr_digit_split", "ocr_code_split", "ocr_word_fragment"):
+                continue
+            index = withheld["rank"] - 1
+            original = hits[index]
+            if original.get("content_type") not in OCR_TYPES:
+                continue
+            old_value = withheld["value"]
+            lines = original.get("content", "").splitlines()
+            candidates = [line for line in lines if any(v == old_value for _, v in pairs(line))]
+            if len(candidates) != 1:
+                continue
+            source = candidates[0]
+            low = (original.get("metadata") or {}).get("low_confidence_lines")
+            if (isinstance(low, list) and source in low) or (isinstance(low, int) and low > 0):
+                continue
+            observations = observe(original, source)
+            if not observations:
+                continue
+            evidence = consensus_line(source, old_value, reason, observations)
+            if evidence is None:
+                attempts.append({"rank": index + 1, "reason": reason, "status": "NO_CONSENSUS",
+                                 "original_line": source, "observations": observations})
+                continue
+            corrected = dict(original)
+            corrected["content"] = "\n".join(evidence["observed_line"] if line == source else line for line in lines)
+            corrected["metadata"] = dict(original.get("metadata") or {}, ocr_retry=evidence, review_required=True)
+            # The original question checks and OCR withholding still decide whether it is usable.
+            checked = {}
+            new_value, used, _ = original_answer(question, [corrected], checked)
+            if new_value is None or new_value != pairs(evidence["observed_line"])[0][1]:
+                continue
+            if review is not None:
+                review.update(source=used["content_type"], ocr_review_required=True,
+                              ocr_retry=evidence, ocr_retry_attempts=attempts)
+            return new_value, corrected, index + 1
+        if review is not None:
+            review["ocr_retry_attempts"] = attempts
+        return None, None, None
+    return answer_with_retry
