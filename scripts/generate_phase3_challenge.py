@@ -6,6 +6,7 @@ The evaluator never supplies these labels to the retrieval/answer engine.
 import hashlib
 import io
 import json
+import re
 from collections import Counter
 from pathlib import Path
 import pymupdf
@@ -47,10 +48,10 @@ MULTI=[
   ("Review due date","2027-09-18","What is the review due date in the Harness archive?","en")]),
  ("management","교육 이력 묶음",[
   ("교육 기록 보존 기간","83일","How long are training records retained?","en"),
-  ("교육 예정 인원","42명","교육 예정 인원은?","ko"),
-  ("교육 완료 인원","38명","교육 completed 인원은?","mixed"),
+  ("교육 예정 인원","42명","교육 이력 묶음의 교육 예정 인원은?","ko"),
+  ("교육 완료 인원","38명","교육 이력 묶음의 교육 completed 인원은?","mixed"),
   ("문서번호","TR-672","교육 이력 묶음의 문서번호는?","ko"),
-  ("개선 조치 제출 예정일","2027-08-16","When is corrective action submission due?","en")]),
+  ("개선 조치 제출 예정일","2027-08-16","교육 이력 묶음의 corrective action submission due date는?","mixed")]),
  ("equipment","Platform trial archive",[
   ("Platform maximum test load","284 kg","실험용 작업발판 최대 시험 하중은?","ko"),
   ("Platform actual quantity","13","Platform 실제 quantity는?","mixed"),
@@ -64,10 +65,10 @@ MULTI=[
   ("Incident reports in March","16","3월 사고 보고 건수는?","ko"),
   ("Record ID","RE-591","Record ID는?","mixed")]),
  ("management","Corrective action ledger",[
-  ("Corrective action submission due date","2027-11-21","개선 조치 제출 예정일은?","ko"),
-  ("Pending items","12","How many Pending items?","en"),
-  ("Completed items","27","완료 수량은?","ko"),
-  ("Owner","Team Maple","Who is the owner?","en"),
+  ("Corrective action submission due date","2027-11-21","Corrective action ledger의 개선 조치 제출 예정일은?","mixed"),
+  ("Pending items","12","How many Pending items in the Corrective action ledger?","en"),
+  ("Completed items","27","Corrective action ledger의 완료 수량은?","mixed"),
+  ("Owner","Team Maple","Who is the owner in the Corrective action ledger?","en"),
   ("Record code","CA-761","Corrective action ledger의 Record code는?","mixed")]),
  ("equipment","보안경 보관 기록",[
   ("보안경 실제 수량","58개","What is the actual quantity of protective goggles?","en"),
@@ -80,7 +81,7 @@ TEXT=[
  ("management","Archive handover",["The archive reference is AX-903.","The retained paper copies number 16."],
   [("What is the archive reference?","AX-903","en"),("How many retained paper copies?","16","en")]),
  ("fall","모의 통로 확인 기록",["통로 표시 폭은 137 cm로 기록했다.","해당 기록 구역은 P-32이다."],
-  [("통로 표시 폭은?","137 cm","ko"),("기록 구역은?","P-32","ko")]),
+  [("통로 표시 폭은?","137 cm","ko"),("모의 통로 확인 기록의 기록 구역은?","P-32","ko")]),
  ("equipment","Trial component note",["The serial reference is MC-408.","The recorded component mass is 32 kg."],
   [("Serial reference는?","MC-408","mixed"),("What is the recorded component mass?","32 kg","en")]),
  ("accidents","모의 신고 이관 기록",["이관된 신고 수는 29건이다.","이관 기록일은 2027-06-25이다."],
@@ -111,13 +112,13 @@ SCAN=[
  ("management","모의 보존 점검표",["문서번호: DS-728","구역: M-27","완료: 31건","미완료: 6건"],
   [("모의 보존 점검표의 문서번호는?","DS-728","ko"),("모의 보존 점검표의 구역은?","M-27","ko"),("모의 보존 점검표의 완료 수량은?","31건","ko"),("모의 보존 점검표의 미완료 수량은?","6건","ko")],180,0,False),
  ("equipment","모의 배치 라벨",["J: 고정부 (Anchor)","K: 커버 (Cover)","L: 표시창 (Window)","M: 손잡이 (Handle)"],
-  [("모의 배치 라벨에서 J는?","고정부 (Anchor)","ko"),("모의 배치 라벨에서 K는?","커버 (Cover)","ko"),("모의 배치 라벨에서 L는?","표시창 (Window)","ko"),("모의 배치 라벨에서 M는?","손잡이 (Handle)","ko")],220,0,True),
+  [("모의 배치 라벨에서 J는?","고정부 (Anchor)","ko"),("모의 배치 라벨에서 K는?","커버 (Cover)","ko"),("모의 배치 라벨에서 L은?","표시창 (Window)","ko"),("모의 배치 라벨에서 M은?","손잡이 (Handle)","ko")],220,0,True),
  ("management","Mock archive card",["Record code: AR-586","Review due date: 2027-12-17","Owner: Team Pine","Pending items: 14"],
   [("What is the Record code in the Mock archive card?","AR-586","en"),("What is the Review due date in the Mock archive card?","2027-12-17","en"),("Who is the owner in the Mock archive card?","Team Pine","en"),("How many Pending items in the Mock archive card?","14","en")],120,0,False),
  ("fall","모의 방향 전환 점검",["발판 코드: PT-78","구역: V-18","점검 완료: 23건","점검 예정일: 2027-07-29"],
   [("발판 코드는?","PT-78","ko"),("모의 방향 전환 점검의 구역은?","V-18","ko"),("점검 완료 수량은?","23건","ko"),("점검 예정일은?","2027-07-29","ko")],200,270,False),
  ("accidents","모의 축소 신고 기록",["Record ID: AC-784","사고 건수: 12건","Near miss 건수: 28건","기록일: 2027-04-18"],
-  [("모의 축소 신고 기록의 Record ID는?","AC-784","mixed"),("모의 축소 신고 기록의 사고 건수는?","12건","ko"),("Near miss 건수는?","28건","mixed"),("기록일은?","2027-04-18","ko")],90,0,False)
+  [("모의 축소 신고 기록의 Record ID는?","AC-784","mixed"),("모의 축소 신고 기록의 사고 건수는?","12건","ko"),("모의 축소 신고 기록의 Near miss 건수는?","28건","mixed"),("모의 축소 신고 기록의 기록일은?","2027-04-18","ko")],90,0,False)
 ]
 COMPLEX=[
  ("equipment","모의 재고 이관",["창고 재고: 43개","대여 수량: 17개","반납 수량: 9개"],
@@ -199,7 +200,11 @@ def generate(out=OUT):
                     put(p,xs[col]+12,y+30,s,13)
                     cells[(row_i,col)]=list(rect)
             for q,row,col,lang in qs:
-                add("table",cat,q,rows[row-1][col],lang,[ev(doc,1,cells[(row,col)])])
+                value=rows[row-1][col]
+                unit=re.search(r"\((cm|kg|days)\)$",header[col])
+                if unit:
+                    value+=" "+unit[1]
+                add("table",cat,q,value,lang,[ev(doc,1,cells[(row,col)])])
             save_doc(doc,cat,"table",pdf)
     for i,(cat,title,labels,values,raster,grouped) in enumerate(CHART,1):
         doc=f"CHC{i:02}"
