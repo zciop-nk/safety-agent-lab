@@ -29,6 +29,13 @@ class CompareTest(unittest.TestCase):
             validate(run([("1","pass"),("1","fail")]))
     def test_unknown_not_failure(self):
         self.assertEqual(compare(run([("1",None)]),run([("1","fail")]))["counts"]["missing"],1)
+    def test_metrics_require_same_definition(self):
+        a,b=run([]),run([])
+        a["metrics"]={"accuracy":{"value":0.5,"unit":"ratio","definition":"v1"}}
+        b["metrics"]={"accuracy":{"value":0.75,"unit":"ratio","definition":"v1"}}
+        self.assertEqual(compare(a,b)["metrics"][0]["delta"],0.25)
+        b["metrics"]["accuracy"]["definition"]="v2"
+        self.assertIsNone(compare(a,b)["metrics"][0]["delta"])
     def test_invalid_sha(self):
         with self.assertRaises(ValueError):
             validate(run([],commit_sha="abc"))

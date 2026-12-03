@@ -1,4 +1,7 @@
 import json
+import subprocess
+import sys
+from threading import Lock
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -7,6 +10,7 @@ from .records import validate, compare
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 app = FastAPI(title="Safety Agent Lab")
+SYNC_LOCK = Lock()
 
 def records():
     runs = {}
@@ -33,6 +37,19 @@ def history():
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise HTTPException(500, "병합 이력 파일을 읽지 못했어요.") from exc
+
+@app.post("/api/history/sync")
+def sync_history():
+    if not SYNC_LOCK.acquire(blocking=False):
+        raise HTTPException(409, "이미 병합 기록을 가져오고 있어요.")
+    try:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_history.py")],
+                       cwd=ROOT, capture_output=True, check=True, timeout=45)
+        return history()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise HTTPException(503, "GitHub 인증 또는 연결을 확인하세요. 이전 기록은 유지됩니다.") from exc
+    finally:
+        SYNC_LOCK.release()
 
 @app.get("/api/runs")
 def runs():

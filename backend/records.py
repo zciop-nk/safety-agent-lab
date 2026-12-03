@@ -1,5 +1,6 @@
 """Measured run comparison, independent from RAG engine."""
 import re
+import math
 from collections import Counter
 
 CONDITIONS = ("dataset_sha256", "corpus_sha256", "grader_sha256", "environment_id", "mode")
@@ -44,4 +45,17 @@ def compare(a, b):
                  "stable_pass" if p == "pass" else "stable_fail")
         counts[state] += 1
         rows.append({"item_id": key, "group": (y or x).get("group", "미분류"), "state": state, "a": x, "b": y})
-    return {"comparable": True, "mismatch": [], "counts": dict(counts), "items": rows}
+    metrics = []
+    am, bm = a.get("metrics") or {}, b.get("metrics") or {}
+    for key in sorted(am.keys() | bm.keys()):
+        x, y = am.get(key), bm.get(key)
+        delta = None
+        if isinstance(x, dict) and isinstance(y, dict):
+            p, q = x.get("value"), y.get("value")
+            if (x.get("unit") and x.get("unit") == y.get("unit")
+                and x.get("definition") and x.get("definition") == y.get("definition")
+                and type(p) in (int, float) and type(q) in (int, float)
+                and math.isfinite(p) and math.isfinite(q)):
+                delta = q - p
+        metrics.append({"name": key, "a": x, "b": y, "delta": delta})
+    return {"comparable": True, "mismatch": [], "counts": dict(counts), "items": rows, "metrics": metrics}
