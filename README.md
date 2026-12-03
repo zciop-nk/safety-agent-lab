@@ -86,3 +86,9 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## 의미 기반 필드 Reader 후보
 `./.venv/Scripts/python.exe scripts/compare_expanded_semantic_fields.py --python ./.venv-embedding/Scripts/python.exe --model-path ./data/models/multilingual-e5-small` — E5 답변 재생 기준선 63/120의 보류 문항에서만 원문 텍스트 수치/날짜 필드 후보 검증 및 E5 유사도 비교. 원문과 단위/기간 확인. 두 고정 운영점 평가, 기존 정답 보존. 유사도는 의미 함의의 증명이 아님. 래스터/OCR 및 암묵적 계산 미지원. 실제 측정 전.
+
+## 래스터 차트 레이아웃 후보
+`./.venv/Scripts/python.exe scripts/compare_expanded_raster_layout.py` — Strict 64/120 기준, 보류 질문의 검색된 페이지에서 실제 원본 이미지와 240 DPI 렌더링 비교. 제목·축·눈금·라벨 분리 OCR, 기존 기하 검증, 두 표현 합의 및 원문 텍스트 제목 확인. 지원 범위 단일 계열 양수 정수 막대. 실패 관찰 저장, 검색 순위/원본 변경 없음. 동일 이미지 관찰은 독립 검증이 아님. 사용자 실측 전.
+
+## 래스터 개별 막대 검증 후보
+`./.venv/Scripts/python.exe scripts/compare_expanded_raster_points.py` — 기존 Strict 기준, 실제 PDF 제목 및 두 표현의 개별 막대 라벨·수치·좌표를 대조. 다른 막대의 OCR 실패로 전체를 보류하지 않지만 대상 막대 라벨을 추정하지 않음. 전체 합의 v1은 보존. 평가 로그는 요약 및 막대별 진단, 상세 원본 관찰은 결과 JSON에 저장. 독립 시각 검수 전.
