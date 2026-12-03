@@ -6,7 +6,7 @@ task term; never change identifiers, numbers, months, negation or scope nouns.
 import re
 from phase12_reasoning import BLOCK,ARITH
 # Generic Korean question-ending forms; these are not field values.
-ENDING=re.compile(r"(?:은|는|이|가)?\s*(?:얼마인가요|얼마입니까|몇\s*건인가요|몇\s*개인가요|몇\s*명인가요|무엇인가요|무엇입니까|알려\s*줘|알려\s*주세요)\s*[?？]?$")
+ENDING=re.compile(r"\s*(?:얼마인가요|얼마입니까|몇\s*건인가요|몇\s*개인가요|몇\s*명인가요|무엇인가요|무엇입니까|알려\s*줘|알려\s*주세요)\s*[?？]?$")
 # Bounded spelling normalization only for common task vocabulary, not subjects.
 VOCAB=("검사","점검","주기","간격","기간","보존","보관","보고","신고","제출")
 
