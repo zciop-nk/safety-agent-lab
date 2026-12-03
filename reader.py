@@ -271,7 +271,15 @@ def consensus_line(source, value, reason, observations, threshold=0.85):
         support_item = {"view": name, "confidence": line["confidence"], "observed_line": line["text"]}
         if "reconstruction" in line:
             support_item["reconstruction"] = line["reconstruction"]
-        votes.setdefault(clean, []).append(support_item)
+        # Recognition-only mixed-script labels may differ in the separator space
+        # before a parenthesized Latin word. Do not change any characters inside
+        # either the label or the parentheses; keep every actual observation.
+        vote_key = clean
+        if reason == "ocr_word_fragment" and run.get("recognition_only") is True:
+            label = re.fullmatch(r"([^()\n]+?)\s*\(([A-Za-z]{3,30})\)", clean)
+            if label and re.search(r"[가-힣]", label[1]):
+                vote_key = label[1].rstrip() + " (" + label[2] + ")"
+        votes.setdefault(vote_key, []).append(support_item)
     if len(votes) != 1:
         return None
     agreed_value, support = next(iter(votes.items()))
@@ -279,9 +287,11 @@ def consensus_line(source, value, reason, observations, threshold=0.85):
         return None
     # Use an actual observed line as evidence; keep the original field spelling when possible.
     # Prefer the strongest observation among the agreeing views, with stable tie-breaking.
-    corrected = max(support, key=lambda item: item["confidence"])["observed_line"]
-    return {"original_line": source, "observed_line": corrected, "agreed_value": agreed_value,
-            "support": support, "reason": reason}
+    # Prefer a genuinely observed conventional separator, never synthesize a line.
+    preferred = [item for item in support if pairs(item["observed_line"])[0][1] == agreed_value]
+    corrected = max(preferred or support, key=lambda item: item["confidence"])["observed_line"]
+    return {"original_line": source, "observed_line": corrected,
+            "agreed_value": pairs(corrected)[0][1], "support": support, "reason": reason}
 
 
 def build_ocr_answer(original_answer, observe):
