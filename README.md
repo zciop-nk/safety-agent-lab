@@ -47,3 +47,6 @@ R1 원저자 GilbertMoon, [원본 커밋](https://github.com/GilbertMoon/ai-agen
 
 ## IMPROVE 02 후보 평가
 기존 Reader 평가 PASS 기록이 있는 루트 DB(55434)에서 `./.venv/Scripts/python.exe scripts/evaluate_ocr_v2.py` 실행. 원본 PDF SHA와 검색 순위 유지, 보류된 OCR 답만 여러 전처리로 재인식. 원본과 공백 제외 문자 동일 및 최소 두 관측 일치, 날짜/코드/영문 형식 검사, 원본 Reader 재검증. 실제 관측 텍스트만 사용하고 실패 시 보류한다. 결과는 data/results/ocr-v2-*.json에 저장. 28/30은 목표이지 실측값이 아니다. 서비스 연결 전 독립 검증 필요.
+
+## Line OCR 후보 평가
+PR #5 PASS 기록을 기준으로 `./.venv/Scripts/python.exe scripts/evaluate_ocr_v3.py` 실행. 원래 PDF 검출 박스의 고유한 행만 자르고 기존 모델로 최대 4개 전처리 재인식. 기존 답변과 합의 검증 유지. 데이터베이스 변경 없이 data/results/ocr-v3-*.json에 기록. 개발용 평가이며 실제 서비스 미연결.

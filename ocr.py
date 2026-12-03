@@ -145,3 +145,75 @@ def retry_views(png_bytes):
         result = ocr_png(buffer.getvalue())
         runs.append({"view": name, "status": result["status"], "lines": result["lines"]})
     return runs
+
+# --- SAFETY LAB LINE OCR ---
+def locate_line(png_bytes, source):
+    """Locate one uniquely matching OCR line in original image pixel coordinates."""
+    import math
+    import re
+    from PIL import Image
+
+    compact = lambda text: re.sub(r"\s+", "", text)
+    if not source.strip() or engine_name() == "none":
+        return None
+    with Image.open(io.BytesIO(png_bytes)) as image:
+        width, height = image.size
+    if width * height > 16_000_000:
+        return None
+    pad, unclip = preprocess_settings()
+    try:
+        result = _engine(unclip)(_pad(png_bytes, pad) if pad else png_bytes)
+        texts = list(result.txts or ())
+        boxes = result.boxes.tolist() if getattr(result, "boxes", None) is not None else []
+        scores = list(result.scores or ())
+        if not len(texts) == len(boxes) == len(scores):
+            return None
+        matching = [i for i, text in enumerate(texts) if compact(text) == compact(source)]
+        if len(matching) != 1:
+            return None
+        i = matching[0]
+        if float(scores[i]) < min_confidence():
+            return None
+        box = boxes[i]
+        if len(box) != 4 or not all(math.isfinite(float(v)) for p in box for v in p):
+            return None
+        x0, y0 = min(p[0] for p in box)-pad, min(p[1] for p in box)-pad
+        x1, y1 = max(p[0] for p in box)-pad, max(p[1] for p in box)-pad
+        margin = max(3, round((y1-y0)*0.12))
+        rect = (max(0, math.floor(x0-margin)), max(0, math.floor(y0-margin)),
+                min(width, math.ceil(x1+margin)), min(height, math.ceil(y1+margin)))
+        if rect[2]-rect[0] < 8 or rect[3]-rect[1] < 8:
+            return None
+        return rect
+    except Exception:
+        return None
+
+
+def line_retry_views(png_bytes, source):
+    """Re-read a unique detected line; no text edits, dictionary lookup or new model."""
+    from PIL import Image, ImageOps, ImageFilter
+
+    rect = locate_line(png_bytes, source)
+    if rect is None:
+        return []
+    with Image.open(io.BytesIO(png_bytes)) as original:
+        crop = original.convert("L").crop(rect)
+    if crop.width * crop.height > 1_000_000:
+        return []
+    runs = []
+    for name, scale, mode in (("line-native", 1.0, "gray"),
+                              ("line-double", 2.0, "contrast"),
+                              ("line-sharp", 1.5, "sharp"),
+                              ("line-small", 0.75, "gray")):
+        size = (max(1, round(crop.width*scale)), max(1, round(crop.height*scale)))
+        image = crop.resize(size, Image.Resampling.LANCZOS)
+        if mode != "gray":
+            image = ImageOps.autocontrast(image)
+        if mode == "sharp":
+            image = image.filter(ImageFilter.UnsharpMask(radius=1, percent=120, threshold=3))
+        buf = io.BytesIO()
+        image.save(buf, "PNG")
+        result = ocr_png(buf.getvalue())
+        runs.append({"view": name, "status": result["status"], "lines": result["lines"],
+                     "crop_pixels": list(rect), "scale": scale, "mode": mode})
+    return runs
