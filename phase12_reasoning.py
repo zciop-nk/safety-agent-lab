@@ -185,6 +185,10 @@ def expanded_operation(question,a,b,complete_two_pages):
     if complete_two_pages and common and onlya=={"weektwo"} and onlyb=={"weekone"}:
         if re.fullmatch(r"how many more .+ in week two\??",q) and common<=tq:
             return "subtract"
+    if complete_two_pages and common and {frozenset(onlya),frozenset(onlyb)}=={frozenset({"receipt"}),frozenset({"return"})}:
+        match=re.fullmatch(r"how many (.+?) are counted in (.+?) plus (.+?)\??",q)
+        if match and terms(match[1])==common and {frozenset(terms(match[2])),frozenset(terms(match[3]))}=={frozenset(onlya),frozenset(onlyb)}:
+            return "add"
     if complete_two_pages and common and onlya=={"receipt"} and onlyb=={"return"}:
         if re.fullmatch(r"how many .+ remain after returns\??",q) and ta|tb<=tq|{"return"}:
             return "subtract"

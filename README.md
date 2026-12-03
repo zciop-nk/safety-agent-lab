@@ -98,3 +98,6 @@ PR #8 PASS 기록 기준 `./.venv/Scripts/python.exe scripts/evaluate_chart_v6.p
 
 ## Phase 1·2 통합 고도화
 `& .\scripts\run_phase12.ps1 -IncludeCrossEncoder` — 단일 로컬 검증 및 통합 DEV 후보 평가. 옵션 없이 실행하면 추가 모델 다운로드 없음. OCR 일반/회전, 이중언어 슬롯, 명시적 계산, 페이지 다양화, 선택적 Cross-Encoder 순으로 전체 평가 게이트에 실패한 후보를 제외. 신규 답변만 원문/계산/관찰 근거 감사. 이전 답변은 재생, NLI 또는 독립 시각 검증 아님. Cross-Encoder는 Apache-2.0 `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` 고정 revision 265d6fb9678e8fc6b1adeda526533b2a1f1a7f07, 약 493MB 다운로드, 기존 .venv-embedding CPU 사용. 한국어 성능은 검증 대상. 결과 full 및 summary JSON 생성. 이 실험은 DEV 후보 선택이며 HOLDOUT/실제 서비스/지연 검증은 별도. 설치나 런타임 오류 시 해당 단계 표시, 실제 결과 미측정.
+
+## Phase 1·2 통합 보완 실행
+`& .\scripts\run_phase12_recovery.ps1` — PR #20 95/120 기준의 OCR/검색/계산 보완. 이미지 픽셀 기반 행 인식, 고정 전처리와 두 이미지 표현 합의, 원문 필드 색인(기존 검색 페이지 및 전체 동일 분야), 명시적 역할 합산. 각 후보별 전체 DEV 게이트 및 원문·관찰 검증, 실패 후보 제외. OCR 실패 진단과 요약 JSON 자동 생성. 추가 모델 설치 없음. 동일 이미지의 반복 인식은 독립 확인이 아님. 저장된 기존 답변 재생 및 DEV 후보 선택이며 HOLDOUT, 실시간 서비스, 속도 측정 별도.
